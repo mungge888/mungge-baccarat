@@ -32,23 +32,19 @@ body{
   padding:max(6px,env(safe-area-inset-top)) 10px max(6px,env(safe-area-inset-bottom));
 }
 
-/* ---------- marquee ---------- */
-.ticker{
-  position:relative;flex:0 0 auto;min-width:0;display:flex;align-items:center;height:22px;border-radius:7px;
-  overflow:hidden;text-decoration:none;border:1px solid rgba(216,182,101,.2);
-  background:linear-gradient(90deg,rgba(216,182,101,.13),rgba(67,207,147,.1) 52%,rgba(216,182,101,.13));
+/* ---------- 상단 고정 배너 ---------- */
+.top-banner{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:4px;
+  height:27px;padding:0 10px;border-radius:8px;text-decoration:none;
+  white-space:nowrap;overflow:hidden;
+  border:1px solid rgba(216,182,101,.5);
+  background:linear-gradient(90deg,rgba(216,182,101,.22) 0%,rgba(67,207,147,.16) 52%,rgba(216,182,101,.22) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  color:#ffe9b8;font-size:12px;font-weight:800;letter-spacing:.1px;
 }
-.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:16px;z-index:2;pointer-events:none;}
-.ticker::before{left:0;background:linear-gradient(90deg,rgba(7,26,19,.95),rgba(7,26,19,0));}
-.ticker::after{right:0;background:linear-gradient(270deg,rgba(7,26,19,.95),rgba(7,26,19,0));}
-.ticker-track{display:flex;flex:0 0 auto;animation:tickerScroll 19s linear infinite;will-change:transform;}
-.ticker-g{display:flex;flex:0 0 auto;align-items:center;}
-.ticker-g span{display:inline-flex;align-items:center;gap:5px;padding:0 12px;white-space:nowrap;
-  font-size:9px;font-weight:700;letter-spacing:1px;color:rgba(247,231,182,.9);}
-.ticker-g b{color:#f7e2aa;font-weight:800;letter-spacing:1.1px;}
-.ticker-g i{font-style:normal;font-size:7px;color:rgba(216,182,101,.55);}
-@keyframes tickerScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-@media (prefers-reduced-motion: reduce){.ticker-track{animation-duration:80s;}}
+.top-banner span{overflow:hidden;text-overflow:ellipsis;}
+.top-banner b{color:#fff6da;font-weight:900;letter-spacing:.2px;}
+.top-banner:active{transform:scale(.99);}
 
 /* ---------- header ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;flex:0 0 auto;}
@@ -353,6 +349,11 @@ h1{
 .btn.ghost{flex:1;}
 .btn:active{transform:scale(.98);}
 .btn:disabled{opacity:.5;cursor:default;}
+.btn.allin.on{
+  color:#241a05;border-color:rgba(255,244,208,.9);
+  background:linear-gradient(180deg,#fbeec3 0%,#e8c877 42%,#c79a3c 72%,#f4e0a4 100%);
+  box-shadow:0 0 14px rgba(216,182,101,.45),inset 0 1px 0 rgba(255,255,255,.7);
+}
 .btn.deal{flex:1.8;color:#241a05;letter-spacing:1.4px;font-size:12.5px;border-color:rgba(255,244,208,.85);
   background:linear-gradient(180deg,#fbeec3 0%,#e8c877 42%,#c79a3c 72%,#f4e0a4 100%);
   box-shadow:0 6px 16px rgba(198,154,63,.3),inset 0 1px 0 rgba(255,255,255,.7);}
@@ -370,6 +371,8 @@ h1{
   padding:3px 7px;cursor:pointer;animation:refillGlow 1.8s infinite;
 }
 #refillBtn.on{display:block;}
+#refillBtn.used{border-color:rgba(216,182,101,.28);background:rgba(255,255,255,.06);
+  color:rgba(244,236,220,.5);animation:none;cursor:default;}
 @keyframes refillGlow{0%,100%{box-shadow:0 0 0 0 rgba(216,182,101,.35);}50%{box-shadow:0 0 12px 0 rgba(216,182,101,.5);}}
 
 /* ---------- toast ---------- */
@@ -521,8 +524,7 @@ h1{
 }
 @media (max-height:700px){
   #app{gap:4px;padding:max(3px,env(safe-area-inset-top)) 8px max(3px,env(safe-area-inset-bottom));}
-  .ticker{height:18px;}
-  .ticker-g span{font-size:8px;}
+  .top-banner{height:24px;font-size:11px;}
   .topbar{height:30px;}
   h1{font-size:14.5px;}
   .emblem{width:22px;height:22px;}
@@ -578,12 +580,7 @@ h1{
 </head>
 <body>
 <div id="app">
-  <a class="ticker" href="https://t.me/mungge888" target="_blank" rel="noopener noreferrer" aria-label="제작문의 텔레그램 @mungge888">
-    <span class="ticker-track" aria-hidden="true">
-      <span class="ticker-g"><span>제작문의 텔레그램 <b>@mungge888</b></span><i>◆</i><span>제작문의 텔레그램 <b>@mungge888</b></span><i>◆</i><span>제작문의 텔레그램 <b>@mungge888</b></span><i>◆</i></span>
-      <span class="ticker-g"><span>제작문의 텔레그램 <b>@mungge888</b></span><i>◆</i><span>제작문의 텔레그램 <b>@mungge888</b></span><i>◆</i><span>제작문의 텔레그램 <b>@mungge888</b></span><i>◆</i></span>
-    </span>
-  </a>
+  <a class="top-banner" href="https://t.me/MUNGGE888_BOT" target="_blank" rel="noopener noreferrer" aria-label="명품구매는 역시 멍게샵! @mungge888_bot"><span>명품구매는 역시 멍게샵!</span><b>@mungge888_bot</b></a>
 
   <div class="topbar">
     <div class="brand">
@@ -726,11 +723,12 @@ h1{
     </div>
     <div class="actions">
       <button class="btn ghost" id="clearBtn">취소</button>
+      <button class="btn ghost allin" id="allinBtn" aria-pressed="false">올인</button>
       <button class="btn ghost" id="rebetBtn">리벳</button>
     </div>
     <div class="balrow">
       <span class="lbl">보유 연습 칩</span>
-      <span class="val"><span id="balance">1,000,000</span><span class="unit">원</span></span>
+      <span class="val"><span id="balance">300,000</span><span class="unit">원</span></span>
       <button id="refillBtn">무료 칩 리필</button>
     </div>
   </section>
@@ -827,8 +825,9 @@ h1{
   /* ---------------- audio ---------------- */
   let actx = null;
   const state = {
-    balance: 1000000,
+    balance: 300000,          // 신규 시작 연습 칩 30만 원
     chip: 10000,
+    allin: false,             // 올인 모드
     sound: true,
     bets: { player: 0, tie: 0, banker: 0, ppair: 0, bpair: 0 },
     betsHeld: false,          // 베팅존에 올린 금액을 잔액에서 이미 뺐는지
@@ -839,6 +838,9 @@ h1{
     epoch: 0,
     offset: 0,
     bestRtt: null,
+    syncedAt: 0,
+    jumpSample: null,
+    jumpCount: 0,
     betMs: 10000,
     cycleMs: 18000,
     lastFetchAt: 0,
@@ -855,6 +857,9 @@ h1{
     shoe: null
   };
 
+  const MIN_BET = 5000;              // 최소 베팅(가장 작은 칩)
+  const REFILL_AMOUNT = 100000;      // 하루 1회 무료 리필
+  const REFILL_KEY = 'mungge-baccarat-refill';
   const BET_MS_DEFAULT = 10000;
   const CYCLE_MS_DEFAULT = 18000;
   const SHOE_ROUNDS = 60;
@@ -910,7 +915,7 @@ h1{
     bead: $('#bead'), bigroad: $('#bigroad'),
     band: $('#band'), bTitle: $('#bTitle'), bScores: $('#bScores'), bAmount: $('#bAmount'),
     idleText: $('#idleText'),
-    deal: $('#dealBtn'), clear: $('#clearBtn'), rebet: $('#rebetBtn'),
+    deal: $('#dealBtn'), clear: $('#clearBtn'), rebet: $('#rebetBtn'), allin: $('#allinBtn'),
     shoeText: $('#shoeText'), shoeMeter: $('#shoeMeter'), toast: $('#toast'),
     ring: $('#ring'), ringFg: $('#ringFg'), cdNum: $('#cdNum'),
     roundNo: $('#roundNo'), cP: $('#cP'), cB: $('#cB'), cT: $('#cT'), cPairP: $('#cPairP'), cPairB: $('#cPairB'),
@@ -946,9 +951,24 @@ h1{
   const walletTotal = () => state.balance + (state.betsHeld ? betSum() : 0);
 
   /* ---------------- render ---------------- */
+  function kstDate(ms) {
+    return new Date((ms || Date.now()) + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  function refillUsedToday() {
+    try {
+      const d = JSON.parse(localStorage.getItem(REFILL_KEY) || 'null');
+      return !!d && d.date === kstDate();
+    } catch (e) { return false; }
+  }
+
   function renderBalances() {
     el.balance.textContent = fmt(state.balance);
-    el.refill.classList.toggle('on', walletTotal() < 5000 && state.phase === 'betting');
+    /* 보유 칩이 최소 베팅(5,000원) 미만이고 진행 중인 베팅이 없을 때만 리필 버튼 */
+    const canAsk = state.balance < MIN_BET && betSum() === 0;
+    const used = refillUsedToday();
+    el.refill.classList.toggle('on', canAsk);
+    el.refill.classList.toggle('used', used);
+    el.refill.textContent = used ? '오늘 리필 완료' : '무료 리필 10만';
   }
 
   function renderBets() {
@@ -971,6 +991,11 @@ h1{
     el.rebet.disabled = !betting || !state.lastBets;
     el.zones.player.classList.toggle('locked', betting && state.bets.banker > 0);
     el.zones.banker.classList.toggle('locked', betting && state.bets.player > 0);
+    if (el.allin) {
+      el.allin.classList.toggle('on', !!state.allin);
+      el.allin.setAttribute('aria-pressed', String(!!state.allin));
+      el.allin.disabled = !betting || state.balance < MIN_BET;
+    }
   }
 
   function renderShoe() {
@@ -1134,7 +1159,9 @@ h1{
     if (key === 'banker' && state.bets.player > 0) {
       toast('플레이어에 베팅 중입니다 · 취소 후 뱅커로 바꿀 수 있어요'); shakeTable(); return;
     }
-    const v = state.chip;
+    const allin = state.allin && state.balance >= MIN_BET;
+    const v = allin ? state.balance : state.chip;
+    if (v <= 0) { toast('베팅할 칩이 없습니다'); shakeTable(); return; }
     if (v > state.balance) {
       toast('무료 칩이 부족합니다 · 베팅을 줄여주세요'); shakeTable(); return;
     }
@@ -1142,6 +1169,7 @@ h1{
     state.balance -= v;               // 올리는 즉시 잔액에서 차감
     state.betsHeld = true;
     state.bets[key] += v;
+    if (allin) state.allin = false;
     sfx('chip');
     renderBalances();
     renderBets();
@@ -1168,6 +1196,17 @@ h1{
     sfx('chip');
     renderBalances();
     renderBets();
+  }
+
+  /* ---------------- 올인 ---------------- */
+  function toggleAllIn() {
+    if (!state.synced) { toast('공용 테이블에 연결 중입니다'); return; }
+    if (state.phase !== 'betting') { toast('베팅 시간이 아닙니다 · 다음 회차를 기다려 주세요'); return; }
+    if (state.balance < MIN_BET) { toast('올인할 칩이 없습니다'); shakeTable(); return; }
+    state.allin = !state.allin;
+    renderBets();
+    sfx('chip');
+    toast(state.allin ? '올인 모드 · 베팅존을 누르면 전액 베팅됩니다' : '올인 모드를 껐습니다');
   }
 
   /* ---------------- 공용 테이블 시계 ---------------- */
@@ -1234,13 +1273,28 @@ h1{
         const j = await r.json();
         const t1 = Date.now();
         if (!j || !j.ok || j.table !== 1) throw new Error('bad_table');
-        /* 왕복 절반을 더해 서버 시각 오프셋을 보정 — 기기 시계가 틀려도 정확히 맞춘다 */
+        /* 왕복 절반을 더해 서버 시각 오프셋을 보정 — 기기 시계가 틀려도 정확히 맞춘다.
+           응답이 늦게 잡힌 표본(긴 rtt)은 시계를 크게 흔들 수 있어 버린다. */
         const rtt = t1 - t0;
         const sample = j.serverNow - (t0 + rtt / 2);
-        if (!state.synced) { state.offset = sample; state.bestRtt = rtt; }
-        else if (state.bestRtt === null || rtt <= state.bestRtt + 250) {
-          state.offset = sample;
-          state.bestRtt = state.bestRtt === null ? rtt : Math.min(state.bestRtt, rtt);
+        const nowMs = Date.now();
+        if (!state.synced) {
+          state.offset = sample; state.bestRtt = rtt; state.synced = true; state.syncedAt = nowMs;
+        } else if (rtt <= 1500) {
+          const drift = sample - state.offset;
+          if (nowMs - state.syncedAt < 6000 && rtt <= state.bestRtt) {
+            /* 접속 직후 몇 초는 가장 빠른 표본으로 맞춘다 */
+            state.offset = sample; state.bestRtt = Math.min(state.bestRtt, rtt);
+          } else if (Math.abs(drift) <= 1200) {
+            state.offset = sample; state.bestRtt = Math.min(state.bestRtt, rtt);
+            state.jumpSample = null; state.jumpCount = 0;
+          } else if (state.jumpSample !== null && Math.abs(sample - state.jumpSample) < 400) {
+            /* 기기 시계가 실제로 크게 바뀐 경우 — 3번 연속 같은 값이면 받아들인다 */
+            state.jumpCount += 1;
+            if (state.jumpCount >= 3) { state.offset = sample; state.jumpSample = null; state.jumpCount = 0; }
+          } else {
+            state.jumpSample = sample; state.jumpCount = 1;
+          }
         }
         if (j.epoch) state.epoch = j.epoch;
         if (j.betMs) state.betMs = j.betMs;
@@ -1282,10 +1336,11 @@ h1{
       toast('회차를 놓쳐 베팅한 칩을 돌려받았습니다');
     }
     state.betsHeld = false;
+    state.allin = false;
     state.bets = { player: 0, tie: 0, banker: 0, ppair: 0, bpair: 0 };
     state.round = t.roundId;
     state.phase = t.betting ? 'betting' : 'open';
-    if (state.local && state.local.roundId !== t.roundId) state.local = null;
+    /* state.local 은 지우지 않는다 — 서버 이력이 이 회차까지 따라올 때까지 출목표에 이어 붙인다 */
     if (state.shown && state.shown.roundId !== t.roundId) state.shown = null;
     hideBanner();
     clearTable();
@@ -1486,12 +1541,24 @@ h1{
     tickTimer = setInterval(tableTick, 120);
   }
 
+  function quickCalibrate() {
+    let n = 0;
+    const step = () => {
+      fetchTable().catch(() => {}).then(() => {
+        if (++n < 3) setTimeout(step, 220);
+      });
+    };
+    setTimeout(step, 180);
+  }
+
   let connectTimer = null;
   async function connect(attempt) {
     attempt = attempt || 0;
     clearTimeout(connectTimer);
     try {
       const j = await fetchTable();
+      /* 첫 표본은 페이지 로딩에 밀려 늦게 잡힐 수 있다 → 곧바로 몇 번 더 재서 가장 빠른 값으로 맞춘다 */
+      quickCalibrate();
       applyTable(j);
       const t = timing();
       state.round = 0;
@@ -1510,12 +1577,22 @@ h1{
   }
 
   /* ---------------- refill ---------------- */
+  /* 무료 칩 리필 — 하루(한국시간) 1회 · 100,000원 */
   function refill() {
-    state.balance = 1000000;
+    if (refillUsedToday()) {
+      toast('오늘 무료 리필(10만 원) 사용 완료 · 내일 다시 가능');
+      return;
+    }
+    if (state.balance >= MIN_BET || betSum() > 0) {
+      toast('보유 칩이 5,000원 미만이고 진행 중인 베팅이 없을 때만 받을 수 있어요');
+      return;
+    }
+    state.balance += REFILL_AMOUNT;
+    try { localStorage.setItem(REFILL_KEY, JSON.stringify({ date: kstDate(), at: Date.now() })); } catch (e) {}
     hideBanner();
     renderBalances();
     renderBets();
-    toast('무료 연습 칩 1,000,000원을 리필했습니다');
+    toast('무료 연습 칩 ' + fmt(REFILL_AMOUNT) + '원 지급 · 오늘 1회 사용 완료');
     sfx('win');
     saveState();
   }
@@ -1534,6 +1611,7 @@ h1{
   if (el.deal) el.deal.addEventListener('click', () => { /* 자동 진행 */ });
   el.clear.addEventListener('click', clearBets);
   el.rebet.addEventListener('click', rebet);
+  if (el.allin) el.allin.addEventListener('click', toggleAllIn);
   el.refill.addEventListener('click', refill);
 
   const soundBtn = $('#soundBtn');
@@ -1762,6 +1840,7 @@ h1{
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') { saveState(); return; }
     if (!state.synced) { connect(0); return; }
+    quickCalibrate();
     fetchTable().then(j => {
       applyTable(j);
       const t = timing();
