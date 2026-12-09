@@ -1023,8 +1023,9 @@ h1{
     state.dealing = true;
     hideBanner();
     el.stage.classList.add('zoom');
-    state.balance -= sum;
+    // 베팅금은 정산 때 한 번에 반영한다 (딜링 도중 앱을 닫아도 머니가 사라지지 않게)
     if (sum > 0) state.lastBets = { ...state.bets };
+    saveState();
     renderBalances();
     renderBets();
     clearTable();
@@ -1058,7 +1059,7 @@ h1{
 
     const payout = settle(round);
     const net = payout - sum;
-    state.balance += payout;
+    state.balance += net;
     renderBalances();
 
     state.history.push(round.winner);
