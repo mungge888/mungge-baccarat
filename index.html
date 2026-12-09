@@ -833,6 +833,7 @@ h1{
     shoe: [],
     shoeStart: 416,
     bets: { player: 0, tie: 0, banker: 0, ppair: 0, bpair: 0 },
+    betsHeld: false,          // 베팅존에 올린 금액을 잔액에서 이미 뺐는지
     lastBets: null,
     phase: 'betting',      // 'betting' | 'dealing' | 'result'
     dealing: false,
@@ -970,7 +971,7 @@ h1{
     try {
       localStorage.setItem(LS_KEY, JSON.stringify({
         v: 1,
-        balance: state.balance,
+        balance: walletTotal(),
         round: state.round,
         history: state.history.slice(-60),
         road: state.road,
@@ -996,6 +997,8 @@ h1{
   }
 
   const betSum = () => Object.values(state.bets).reduce((a, b) => a + b, 0);
+  /* 베팅금은 올리는 순간 잔액에서 빠지므로, 저장·리필 판정에는 '아직 정산 안 된 베팅금'을 더해 본다 */
+  const walletTotal = () => state.balance + (state.betsHeld ? betSum() : 0);
 
   function chipColorFor(amount) {
     if (amount >= 500000) return ['#8f63c9', '#4a2873'];
@@ -1008,7 +1011,7 @@ h1{
   /* ---------------- render ---------------- */
   function renderBalances() {
     el.balance.textContent = fmt(state.balance);
-    el.refill.classList.toggle('on', state.balance < 5000 && state.phase === 'betting');
+    el.refill.classList.toggle('on', walletTotal() < 5000 && state.phase === 'betting');
   }
 
   function renderBets() {
@@ -1160,18 +1163,24 @@ h1{
       toast('플레이어에 베팅 중입니다 · 취소 후 뱅커로 바꿀 수 있어요'); shakeTable(); return;
     }
     const v = state.chip;
-    if (betSum() + v > state.balance) {
+    if (v > state.balance) {
       toast('무료 칩이 부족합니다 · 베팅을 줄여주세요'); shakeTable(); return;
     }
     hideBanner();
+    state.balance -= v;               // 올리는 즉시 잔액에서 차감
+    state.betsHeld = true;
     state.bets[key] += v;
     sfx('chip');
+    renderBalances();
     renderBets();
   }
 
   function clearBets() {
     if (state.phase !== 'betting') return;
+    state.balance += betSum();        // 걸어 둔 금액을 그대로 돌려준다
+    state.betsHeld = false;
     state.bets = { player: 0, tie: 0, banker: 0, ppair: 0, bpair: 0 };
+    renderBalances();
     renderBets();
   }
 
@@ -1180,8 +1189,11 @@ h1{
     const sum = Object.values(state.lastBets).reduce((a, b) => a + b, 0);
     if (sum > state.balance) { toast('무료 칩이 부족합니다 · 베팅을 줄여주세요'); return; }
     hideBanner();
+    state.balance -= sum;
+    state.betsHeld = true;
     state.bets = { ...state.lastBets };
     sfx('chip');
+    renderBalances();
     renderBets();
   }
 
@@ -1203,6 +1215,7 @@ h1{
     state.phase = 'betting';
     state.dealing = false;
     state.bets = { player: 0, tie: 0, banker: 0, ppair: 0, bpair: 0 };
+    state.betsHeld = false;
     state.deadline = Date.now() + ROUND_MS;
     hideBanner();
     clearTable();
@@ -1239,14 +1252,13 @@ h1{
   /* ---------------- deal ---------------- */
   async function deal() {
     if (state.phase !== 'betting') return;
-    const sum = betSum();
-    if (sum > state.balance) { toast('무료 칩이 부족합니다 · 베팅을 줄여주세요'); return; }
+    const sum = betSum();                 // 이미 잔액에서 빠져 있는 원금
 
     state.phase = 'dealing';
     state.dealing = true;
     hideBanner();
     el.stage.classList.add('zoom');
-    // 베팅금은 정산 때 한 번에 반영한다 (딜링 도중 앱을 닫아도 머니가 사라지지 않게)
+    // 원금은 베팅할 때 이미 차감했다. 정산 때 당첨금(원금+수익)만 더한다.
     if (sum > 0) state.lastBets = { ...state.bets };
     saveState();
     renderBalances();
@@ -1282,9 +1294,10 @@ h1{
     }
     await sleep(pace.settle);       // 마지막 카드가 다 열린 뒤에 결과 밴드
 
-    const payout = settle(round);
+    const payout = settle(round);        // 원금 + 수익 (타이면 P/B 원금 반환)
     const net = payout - sum;
-    state.balance += net;
+    state.balance += payout;
+    state.betsHeld = false;
     renderBalances();
 
     state.history.push(round.winner);
