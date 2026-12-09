@@ -5,7 +5,8 @@
 
 - **웹(아이폰·안드로이드 공통)**: https://mungge888.github.io/mungge-baccarat/
   - iPhone Safari에서 열고 **공유 → 홈 화면에 추가** 하면 앱처럼 전체 화면으로 실행됩니다.
-- **안드로이드 APK**: [Releases](https://github.com/mungge888/mungge-baccarat/releases) 또는 Actions의 `mungge-baccarat-apk` 아티팩트에서 내려받아 설치하세요.
+- **안드로이드 APK**: [mungge-baccarat.apk 내려받기](https://github.com/mungge888/mungge-baccarat/releases/download/v1.0/mungge-baccarat.apk) → 휴대폰에서 '출처를 알 수 없는 앱 허용' 후 설치 (debug 서명, 약 0.5MB)
+- APK는 `com.mungge.baccarat` / minSdk 24 / targetSdk 34, 인터넷 권한 없이 동작합니다.
 
 ## 구성
 
