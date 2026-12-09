@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mungge.baccarat'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mungge.baccarat"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+            // 서명 없이 바로 설치 가능한 debug APK (CI가 자동 생성한 debug keystore 사용)
+            applicationIdSuffix ""
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/*']
+        }
+    }
+}
+
+dependencies {
+    // 외부 라이브러리 없음 — 순수 안드로이드 WebView 래퍼 (오프라인 전용)
+}

@@ -1,0 +1,38 @@
+# 멍게의 바카라 🐚
+
+100% 오프라인 **무료 연습 게임**입니다. 실제 돈을 걸지 않고, 충전·환전·외부 링크가 전혀 없습니다.
+점수와 칩은 앱 안에서만 쓰는 연습용입니다.
+
+- **웹(아이폰·안드로이드 공통)**: https://mungge888.github.io/mungge-baccarat/
+  - iPhone Safari에서 열고 **공유 → 홈 화면에 추가** 하면 앱처럼 전체 화면으로 실행됩니다.
+- **안드로이드 APK**: [Releases](https://github.com/mungge888/mungge-baccarat/releases) 또는 Actions의 `mungge-baccarat-apk` 아티팩트에서 내려받아 설치하세요.
+
+## 구성
+
+| 경로 | 설명 |
+| --- | --- |
+| `index.html` | 게임 전체(HTML/CSS/JS/폰트 내장). 이 한 파일로 오프라인 동작 |
+| `manifest.json` | PWA 매니페스트 (`멍게의 바카라`, standalone, #061b14) |
+| `sw.js` | 오프라인 캐시 서비스워커 |
+| `icons/` | 홈 화면·런처 아이콘 (골드 멍게 엠블럼 + 에메랄드 배경) |
+| `android/` | 순수 Android WebView 래퍼 (`com.mungge.baccarat`, assets에 앱 셸 내장) |
+| `.github/workflows/build-apk.yml` | GitHub Actions로 debug APK 빌드 |
+
+## 안드로이드 APK 빌드
+
+`android/` 는 외부 라이브러리 없이 Android Gradle Plugin 만 사용합니다.
+
+```bash
+cd android
+gradle :app:assembleDebug
+# 결과: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+인터넷 권한을 넣지 않았기 때문에 앱은 네트워크에 접속할 수 없습니다. 게임 파일은
+`android/app/src/main/assets/index.html` 로 내장되어 있습니다.
+
+## 안전 원칙
+
+- 충전·환전·입금·출금 기능 없음
+- 외부 사이트·도박 사이트 링크 없음
+- 실제 금전 거래 없음 (연습용 칩만)
