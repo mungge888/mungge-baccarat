@@ -374,6 +374,18 @@ h1{
 #refillBtn.used{border-color:rgba(216,182,101,.28);background:rgba(255,255,255,.06);
   color:rgba(244,236,220,.5);animation:none;cursor:default;}
 @keyframes refillGlow{0%,100%{box-shadow:0 0 0 0 rgba(216,182,101,.35);}50%{box-shadow:0 0 12px 0 rgba(216,182,101,.5);}}
+/* 채널 구독 +10만 원 추가 리필 */
+#subRefillBtn{
+  display:none;width:100%;height:26px;border-radius:8px;cursor:pointer;font-family:inherit;
+  font-size:10px;font-weight:800;letter-spacing:.1px;color:#241a05;
+  border:1px solid rgba(255,244,208,.85);
+  background:linear-gradient(180deg,#fbeec3 0%,#e8c877 42%,#c79a3c 72%,#f4e0a4 100%);
+  box-shadow:0 0 14px rgba(216,182,101,.35),inset 0 1px 0 rgba(255,255,255,.7);
+  animation:refillGlow 1.8s infinite;
+}
+#subRefillBtn.on{display:block;}
+#subRefillBtn:active{transform:scale(.99);}
+#subRefillBtn[disabled]{opacity:.55;animation:none;cursor:default;}
 
 /* ---------- toast ---------- */
 #toast{
@@ -400,13 +412,13 @@ h1{
 .rank-btn .rk{font-size:13px;line-height:1;}
 
 /* ---------- 실시간 랭킹 모달 ---------- */
-#rankModal{
+#rankModal,#subModal{
   position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
   padding:16px;background:rgba(2,10,7,.74);
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   opacity:0;pointer-events:none;transition:opacity .2s;
 }
-#rankModal.on{opacity:1;pointer-events:auto;}
+#rankModal.on,#subModal.on{opacity:1;pointer-events:auto;}
 .rank-sheet{
   width:100%;max-width:356px;max-height:80dvh;overflow:auto;-webkit-overflow-scrolling:touch;
   border-radius:16px;border:1px solid rgba(216,182,101,.45);
@@ -414,7 +426,7 @@ h1{
   box-shadow:0 18px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);
   padding:12px 12px 10px;color:var(--cream);transform:translateY(10px) scale(.98);transition:transform .22s;
 }
-#rankModal.on .rank-sheet{transform:none;}
+#rankModal.on .rank-sheet,#subModal.on .rank-sheet{transform:none;}
 .rank-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
 .rank-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:.2px;
   background:linear-gradient(180deg,#fff9e6,#f0d390 45%,#c69a3f 78%,#f8ecc0);
@@ -442,6 +454,32 @@ h1{
 .rank-row.top1 .no{color:#ffd75e;} .rank-row.top2 .no{color:#d8dbe2;} .rank-row.top3 .no{color:#e0a06a;}
 .rank-empty{padding:18px 6px;text-align:center;font-size:10.5px;line-height:1.5;color:rgba(244,236,220,.6);font-weight:700;}
 .rank-note{margin:8px 0 0;text-align:center;font-size:8px;letter-spacing:.3px;color:rgba(216,182,101,.45);font-weight:700;}
+
+/* ---------- 사장님 전용 통계 (랭킹 모달 하단 · initData 검증 후에만 노출) ---------- */
+.admin-box{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(216,182,101,.3);}
+.admin-box .ab-btn{width:100%;height:32px;border-radius:9px;cursor:pointer;font-family:inherit;
+  font-size:11px;font-weight:800;letter-spacing:.2px;color:#ffe9b8;
+  border:1px solid rgba(216,182,101,.5);background:rgba(216,182,101,.13);}
+.admin-box .ab-btn:active{transform:scale(.99);}
+.admin-box pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font-family:inherit;
+  font-size:9.5px;line-height:1.5;font-weight:700;color:rgba(244,236,220,.92);
+  background:rgba(0,0,0,.28);border:1px solid rgba(216,182,101,.22);border-radius:9px;
+  padding:8px 9px;max-height:230px;overflow:auto;}
+.admin-box .ab-row{display:flex;gap:6px;margin-top:6px;}
+.admin-box .ab-row button{flex:1;height:28px;border-radius:8px;cursor:pointer;font-family:inherit;
+  font-size:9.5px;font-weight:800;color:rgba(244,236,220,.9);
+  border:1px solid rgba(216,182,101,.35);background:rgba(255,255,255,.05);}
+.admin-box .ab-note{margin:6px 0 0;font-size:8px;font-weight:700;color:rgba(216,182,101,.5);letter-spacing:.2px;}
+
+/* ---------- 채널 구독 안내 시트 ---------- */
+.sub-lead{margin:0 0 9px;font-size:10.5px;line-height:1.55;font-weight:700;color:rgba(244,236,220,.86);}
+.sub-lead b,.sub-steps b{color:#ffe9b8;}
+.sub-steps{margin:0 0 11px;padding-left:17px;font-size:10.5px;line-height:1.65;font-weight:700;color:rgba(244,236,220,.78);}
+.sub-btns{display:flex;flex-direction:column;gap:6px;}
+.sub-btns .btn{height:38px;font-size:11.5px;letter-spacing:.2px;}
+.sub-btns .btn.gold{color:#241a05;border-color:rgba(255,244,208,.85);
+  background:linear-gradient(180deg,#fbeec3 0%,#e8c877 42%,#c79a3c 72%,#f4e0a4 100%);
+  box-shadow:0 6px 16px rgba(198,154,63,.3),inset 0 1px 0 rgba(255,255,255,.7);}
 
 /* ---------- 딜러 스테이지 우측 상시 랭킹 위젯 ---------- */
 .rank-side{
@@ -553,6 +591,7 @@ h1{
   .balrow{height:18px;}
   .balrow .val{font-size:13px;}
   .balrow .lbl{font-size:8px;}
+  #subRefillBtn{height:23px;font-size:9.5px;}
   .ring{width:68px;height:68px;top:70%;}
   .ring .n{font-size:24px;}
   .table-edge{height:64px;}
@@ -731,6 +770,7 @@ h1{
       <span class="val"><span id="balance">300,000</span><span class="unit">원</span></span>
       <button id="refillBtn">무료 칩 리필</button>
     </div>
+    <button id="subRefillBtn" type="button">📢 @mungge_888 구독하고 +10만 원 더 받기</button>
   </section>
 
   <div id="toast" role="status"></div>
@@ -746,6 +786,36 @@ h1{
     <div class="rank-me" id="rankMe"><span>랭킹을 불러오는 중…</span></div>
     <ol class="rank-list" id="rankList"></ol>
     <p class="rank-note">가상 연습 칩 기준 · 실제 금전 거래 없음</p>
+    <!-- 사장님 계정(initData user.id)에게만 보임 · 서버도 비관리자 403 -->
+    <div class="admin-box" id="adminBox" hidden>
+      <button class="ab-btn" id="adminStatsBtn" type="button">📊 관리자 통계</button>
+      <pre id="adminStatsText" hidden></pre>
+      <div class="ab-row" id="adminRow" hidden>
+        <button id="adminCleanBtn" type="button">🧹 게스트 기록 정리</button>
+        <button id="adminRefreshBtn" type="button">🔄 새로고침</button>
+      </div>
+      <p class="ab-note">사장님 전용 · 일반 회원에게는 버튼도 API도 노출되지 않습니다</p>
+    </div>
+  </div>
+</div>
+
+<!-- @mungge_888 구독 +10만 원 추가 리필 안내 -->
+<div id="subModal" role="dialog" aria-modal="true" aria-labelledby="subTitle" aria-hidden="true">
+  <div class="rank-sheet">
+    <div class="rank-head">
+      <h2 id="subTitle">📢 채널 구독 +10만 원</h2>
+      <button class="rank-close" id="subClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="sub-lead">@mungge_888 채널을 구독하면 <b>오늘 10만 원</b>을 한 번 더 받을 수 있어요.<br>구독하고 아래 버튼을 누르면 바로 지급됩니다.</p>
+    <ol class="sub-steps">
+      <li><b>채널 구독하기</b>를 눌러 <b>@mungge_888</b> 채널을 구독</li>
+      <li>텔레그램으로 돌아와 <b>구독 확인하고 +10만 원 받기</b> 누르기</li>
+    </ol>
+    <div class="sub-btns">
+      <button class="btn gold" id="subCheck" type="button">구독 확인하고 +10만 원 받기</button>
+      <button class="btn ghost" id="subGo" type="button">📢 채널(@mungge_888) 구독하기</button>
+    </div>
+    <p class="rank-note">하루 1회 · 연습용 가상 칩 · 실제 금전 거래 없음</p>
   </div>
 </div>
 
@@ -861,6 +931,10 @@ h1{
   const MIN_BET = 5000;              // 최소 베팅(가장 작은 칩)
   const REFILL_AMOUNT = 100000;      // 하루 1회 무료 리필
   const REFILL_KEY = 'mungge-baccarat-refill';
+  const SUB_REFILL_AMOUNT = 100000;  // @mungge_888 구독 시 하루 1회 추가 리필
+  const SUB_REFILL_KEY = 'mungge-baccarat-subrefill';
+  const SUB_CHANNEL_URL = 'https://t.me/mungge_888';
+  const ADMIN_TG_ID = '8238353945'; // 사장님 계정 — 관리자 통계는 이 사람에게만
   const BET_MS_DEFAULT = 10000;
   const CYCLE_MS_DEFAULT = 18000;
   const SHOE_ROUNDS = 60;
@@ -910,7 +984,7 @@ h1{
 
   /* ---------------- refs ---------------- */
   const el = {
-    balance: $('#balance'), refill: $('#refillBtn'), stage: $('#dealer'),
+    balance: $('#balance'), refill: $('#refillBtn'), subRefill: $('#subRefillBtn'), stage: $('#dealer'),
     pCards: $('#pCards'), bCards: $('#bCards'), pScore: $('#pScore'), bScore: $('#bScore'),
     scPl: $('#scPl'), scBa: $('#scBa'), handPl: $('#handPl'), handBa: $('#handBa'),
     bead: $('#bead'), bigroad: $('#bigroad'),
@@ -961,6 +1035,21 @@ h1{
       return !!d && d.date === kstDate();
     } catch (e) { return false; }
   }
+  function subRefillUsedToday() {
+    try {
+      const d = JSON.parse(localStorage.getItem(SUB_REFILL_KEY) || 'null');
+      return !!d && d.date === kstDate();
+    } catch (e) { return false; }
+  }
+  /* 추가 리필은 텔레그램 initData 로 본인 구독을 확인해야 해서 텔레그램 안에서만 뜬다 */
+  function canAskSubRefill() {
+    return !!tgInitData()
+      && refillUsedToday()
+      && !subRefillUsedToday()
+      && state.balance < MIN_BET
+      && betSum() === 0
+      && !subBusy;
+  }
 
   function renderBalances() {
     el.balance.textContent = fmt(state.balance);
@@ -970,6 +1059,7 @@ h1{
     el.refill.classList.toggle('on', canAsk);
     el.refill.classList.toggle('used', used);
     el.refill.textContent = used ? '오늘 리필 완료' : '무료 리필 10만';
+    if (el.subRefill) el.subRefill.classList.toggle('on', canAskSubRefill());
   }
 
   function renderBets() {
@@ -1602,6 +1692,84 @@ h1{
     saveState();
   }
 
+  /* ---------------- @mungge_888 구독 +10만 원 추가 리필 ---------------- */
+  let subBusy = false;
+
+  function openSubModal() {
+    const m = $('#subModal');
+    if (!m) return;
+    m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+  }
+  function closeSubModal() {
+    const m = $('#subModal');
+    if (!m) return;
+    m.classList.remove('on');
+    m.setAttribute('aria-hidden', 'true');
+  }
+
+  /* 1탭: 서버가 initData 서명 + @mungge_888 구독을 확인하고 바로 10만 원 */
+  async function requestSubRefill() {
+    if (subBusy) return;
+    const initData = tgInitData();
+    if (!initData) {
+      toast('구독 확인은 텔레그램 안에서만 돼요 · @mungge365_bot 버튼으로 열어 주세요');
+      return;
+    }
+    if (state.balance >= MIN_BET || betSum() > 0) {
+      toast('보유 칩이 5,000원 미만이고 진행 중인 베팅이 없을 때만 받을 수 있어요');
+      return;
+    }
+    subBusy = true;
+    if (el.subRefill) el.subRefill.disabled = true;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+    try {
+      const r = await fetch(RANK_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'sub_refill', initData }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const j = await r.json();
+      if (j && j.ok && j.granted) {
+        state.balance += Number(j.granted) || 0;
+        try { localStorage.setItem(SUB_REFILL_KEY, JSON.stringify({ date: kstDate(), at: Date.now() })); } catch (e) {}
+        closeSubModal();
+        hideBanner();
+        renderBalances();
+        renderBets();
+        toast('📢 채널 구독 감사합니다! 연습 칩 ' + fmt(j.granted) + '원 추가 지급');
+        sfx('win');
+        saveState();
+      } else if (j && j.reason === 'not_subscribed') {
+        openSubModal();
+      } else if (j && j.reason === 'already_used') {
+        try { localStorage.setItem(SUB_REFILL_KEY, JSON.stringify({ date: kstDate(), at: Date.now() })); } catch (e) {}
+        closeSubModal();
+        renderBalances();
+        toast('오늘 추가 리필(10만 원)은 이미 받았어요 · 내일 다시 가능');
+      } else {
+        toast('지금은 확인이 안 되네요 · 잠시 뒤 다시 눌러 주세요');
+      }
+    } catch (e) {
+      toast('연결이 불안정해요 · 잠시 뒤 다시 눌러 주세요');
+    } finally {
+      if (timer) clearTimeout(timer);
+      subBusy = false;
+      if (el.subRefill) el.subRefill.disabled = false;
+      renderBalances();
+    }
+  }
+
+  function openChannel() {
+    try {
+      const wa = window.Telegram && window.Telegram.WebApp;
+      if (wa && wa.openTelegramLink) { wa.openTelegramLink(SUB_CHANNEL_URL); return; }
+    } catch (e) {}
+    window.open(SUB_CHANNEL_URL, '_blank');
+  }
+
   /* ---------------- wiring ---------------- */
   document.querySelectorAll('.bet-zone, .pair').forEach(z => {
     z.addEventListener('click', () => placeBet(z.dataset.bet));
@@ -1618,6 +1786,15 @@ h1{
   el.rebet.addEventListener('click', rebet);
   if (el.allin) el.allin.addEventListener('click', toggleAllIn);
   el.refill.addEventListener('click', refill);
+  if (el.subRefill) el.subRefill.addEventListener('click', requestSubRefill);
+  (function wireSubModal() {
+    const m = $('#subModal');
+    if (!m) return;
+    const close = $('#subClose'); if (close) close.addEventListener('click', closeSubModal);
+    const go = $('#subGo'); if (go) go.addEventListener('click', openChannel);
+    const check = $('#subCheck'); if (check) check.addEventListener('click', requestSubRefill);
+    m.addEventListener('click', e => { if (e.target === m) closeSubModal(); });
+  })();
 
   const soundBtn = $('#soundBtn');
   soundBtn.addEventListener('click', () => {
@@ -1701,6 +1878,7 @@ h1{
   async function openRank() {
     rankEl.modal.classList.add('on');
     rankEl.modal.setAttribute('aria-hidden', 'false');
+    setupAdminBox();
     if (rankBusy) return;
     rankBusy = true;
     if (!rankEl.list.children.length) rankEl.list.innerHTML = '<li class="rank-empty">랭킹을 불러오는 중…</li>';
@@ -1720,6 +1898,65 @@ h1{
     rankEl.modal.setAttribute('aria-hidden', 'true');
   }
 
+  /* ---------------- 사장님 전용 통계 (랭킹 모달 하단) ---------------- */
+  const adminEl = {
+    box: $('#adminBox'), btn: $('#adminStatsBtn'), text: $('#adminStatsText'),
+    row: $('#adminRow'), clean: $('#adminCleanBtn'), refresh: $('#adminRefreshBtn')
+  };
+  let adminBusy = false;
+
+  function isAdminUser() {
+    try {
+      const wa = window.Telegram && window.Telegram.WebApp;
+      const u = wa && wa.initDataUnsafe && wa.initDataUnsafe.user;
+      return !!u && String(u.id) === ADMIN_TG_ID;
+    } catch (e) { return false; }
+  }
+
+  /* 일반 회원 화면에는 관리자 영역 자체가 그려지지 않는다 (서버도 403) */
+  function setupAdminBox() {
+    if (!adminEl.box) return;
+    adminEl.box.hidden = !isAdminUser();
+  }
+
+  async function loadAdminStats(clean) {
+    if (!isAdminUser() || adminBusy) return;
+    const initData = tgInitData();
+    if (!initData) return;
+    adminBusy = true;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+    try {
+      const r = await fetch(RANK_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: clean ? 'admin_clean_guests' : 'admin_stats', initData }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const j = await r.json();
+      if (!j || !j.ok || !j.stats) throw new Error('bad_response');
+      if (adminEl.text) { adminEl.text.hidden = false; adminEl.text.textContent = j.stats.text; }
+      if (adminEl.row) adminEl.row.hidden = false;
+      if (clean) {
+        toast('게스트 기록 ' + (j.removed || 0) + '건 정리 완료');
+        loadRankSide();
+      }
+    } catch (e) {
+      if (adminEl.text) {
+        adminEl.text.hidden = false;
+        adminEl.text.textContent = '통계를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      }
+    } finally {
+      if (timer) clearTimeout(timer);
+      adminBusy = false;
+    }
+  }
+
+  if (adminEl.btn) adminEl.btn.addEventListener('click', () => loadAdminStats(false));
+  if (adminEl.refresh) adminEl.refresh.addEventListener('click', () => loadAdminStats(false));
+  if (adminEl.clean) adminEl.clean.addEventListener('click', () => loadAdminStats(true));
+  setupAdminBox();
+
   /* 라운드 정산 후 조용히 한 번 동기화 (연속 회차는 4초에 한 번만) */
   let rankPushTimer = null;
   function pushRankSoon() {
@@ -1730,7 +1967,7 @@ h1{
   if (rankEl.btn) rankEl.btn.addEventListener('click', openRank);
   if (rankEl.close) rankEl.close.addEventListener('click', closeRank);
   if (rankEl.modal) rankEl.modal.addEventListener('click', e => { if (e.target === rankEl.modal) closeRank(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRank(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRank(); closeSubModal(); } });
 
   /* ---------------- 오른쪽 상시 랭킹 위젯 ---------------- */
   const RANK_TOP_KEY = 'mungge-baccarat-rank-top';
