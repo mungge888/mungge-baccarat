@@ -16,9 +16,9 @@
   --P:#3f8cf5; --B:#e35555; --T:#3fbf8b;
   --ink:#201c14;
 }
-html,body{margin:0;padding:0;}
+html,body{margin:0;padding:0;height:100%;}
 body{
-  min-height:100dvh;
+  height:var(--tgvh,100dvh);min-height:0;overflow:hidden;
   background:radial-gradient(120% 80% at 50% 0%,#0d2f22 0%,#071a13 52%,#030a07 100%);
   color:var(--cream);
   font-family:'MunggeSans','Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
@@ -26,7 +26,8 @@ body{
   user-select:none;touch-action:manipulation;
 }
 #app{
-  width:100%;max-width:430px;margin:0 auto;min-height:100dvh;
+  width:100%;max-width:430px;margin:0 auto;
+  height:var(--tgvh,100dvh);max-height:var(--tgvh,100dvh);overflow:hidden;
   display:flex;flex-direction:column;gap:6px;
   padding:max(6px,env(safe-area-inset-top)) 10px max(6px,env(safe-area-inset-bottom));
 }
@@ -75,7 +76,7 @@ h1{
 
 /* ---------- dealer stage ---------- */
 .stage{
-  position:relative;flex:1 1 auto;min-width:0;height:262px;min-height:246px;max-height:352px;border-radius:16px;overflow:hidden;
+  position:relative;flex:1 1 0;min-width:0;min-height:135px;max-height:352px;border-radius:16px;overflow:hidden;
   border:1px solid rgba(216,182,101,.42);
   background:
     radial-gradient(66% 52% at 50% 40%,rgba(216,182,101,.24),rgba(216,182,101,0) 72%),
@@ -83,7 +84,7 @@ h1{
   box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.4);
 }
 .stage-bg{
-  position:absolute;left:50%;bottom:30px;height:258px;width:auto;object-fit:contain;
+  position:absolute;left:50%;bottom:30px;height:calc(100% - 4px);max-height:258px;width:auto;object-fit:contain;
   transform:translateX(-50%);transition:transform .6s cubic-bezier(.3,.9,.4,1);
   filter:drop-shadow(0 14px 20px rgba(0,0,0,.55));
 }
@@ -384,12 +385,118 @@ h1{
   font-size:8px;letter-spacing:.4px;color:rgba(216,182,101,.42);font-weight:700;
 }
 
+/* ---------- header buttons ---------- */
+.head-btns{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.rank-btn{
+  height:31px;padding:0 9px;border-radius:16px;flex:0 0 auto;cursor:pointer;
+  border:1px solid rgba(216,182,101,.3);background:rgba(255,255,255,.045);color:var(--gold-2);
+  font-family:inherit;font-size:10px;font-weight:800;letter-spacing:.3px;
+  display:flex;align-items:center;gap:3px;transition:.18s;white-space:nowrap;
+}
+.rank-btn:active{transform:scale(.94);}
+.rank-btn .rk{font-size:13px;line-height:1;}
+
+/* ---------- 실시간 랭킹 모달 ---------- */
+#rankModal{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(2,10,7,.74);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#rankModal.on{opacity:1;pointer-events:auto;}
+.rank-sheet{
+  width:100%;max-width:356px;max-height:80dvh;overflow:auto;-webkit-overflow-scrolling:touch;
+  border-radius:16px;border:1px solid rgba(216,182,101,.45);
+  background:linear-gradient(180deg,#0e3226 0%,#082019 60%,#05150f 100%);
+  box-shadow:0 18px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);
+  padding:12px 12px 10px;color:var(--cream);transform:translateY(10px) scale(.98);transition:transform .22s;
+}
+#rankModal.on .rank-sheet{transform:none;}
+.rank-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.rank-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:.2px;
+  background:linear-gradient(180deg,#fff9e6,#f0d390 45%,#c69a3f 78%,#f8ecc0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.rank-close{width:26px;height:26px;border-radius:50%;border:1px solid rgba(216,182,101,.3);
+  background:rgba(255,255,255,.05);color:#f0d390;font-size:12px;cursor:pointer;
+  display:grid;place-items:center;font-family:inherit;}
+.rank-me{
+  border:1px solid rgba(216,182,101,.32);border-radius:10px;padding:7px 9px;margin-bottom:8px;
+  background:rgba(216,182,101,.08);font-size:10.5px;font-weight:800;color:rgba(244,236,220,.92);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.rank-me b{color:#ffe9b8;font-size:13px;}
+.rank-me .rsub{font-weight:700;color:rgba(244,236,220,.55);font-size:9px;}
+.rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;}
+.rank-row{
+  display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;
+  padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.06);font-size:11px;
+}
+.rank-row.me{border-color:rgba(247,231,182,.75);background:rgba(216,182,101,.16);}
+.rank-row .no{font-size:11.5px;font-weight:800;color:rgba(216,182,101,.85);text-align:center;font-variant-numeric:tabular-nums;}
+.rank-row .nm{font-weight:800;color:#f7e9c8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rank-row .bl{font-weight:800;color:#ffe9b8;font-variant-numeric:tabular-nums;font-size:10.5px;}
+.rank-row.top1 .no{color:#ffd75e;} .rank-row.top2 .no{color:#d8dbe2;} .rank-row.top3 .no{color:#e0a06a;}
+.rank-empty{padding:18px 6px;text-align:center;font-size:10.5px;line-height:1.5;color:rgba(244,236,220,.6);font-weight:700;}
+.rank-note{margin:8px 0 0;text-align:center;font-size:8px;letter-spacing:.3px;color:rgba(216,182,101,.45);font-weight:700;}
+
 /* ---------- small screens ---------- */
+@media (max-height:820px){
+  #app{gap:5px;}
+}
 @media (max-height:760px){
-  .stage{height:224px;}
-  .bets{height:78px;}
-  .chip{width:38px;height:38px;}
-  .btn{height:36px;}
+  #app{padding:max(4px,env(safe-area-inset-top)) 9px max(4px,env(safe-area-inset-bottom));gap:5px;}
+  .topbar{height:34px;}
+  .status{height:24px;}
+  .board{padding:5px 6px 4px;gap:5px;}
+  .bigroad,.bead{height:72px;}
+  .pairs{gap:5px;}
+  .pair{height:26px;}
+  .bets{height:76px;}
+  .chip{width:36px;height:36px;}
+  .actions .btn{height:36px;}
+  .rank-btn{height:29px;font-size:9.5px;}
+  .ring{width:78px;height:78px;top:72%;}
+  .ring .n{font-size:28px;}
+}
+@media (max-height:700px){
+  #app{gap:4px;padding:max(3px,env(safe-area-inset-top)) 8px max(3px,env(safe-area-inset-bottom));}
+  .ticker{height:18px;}
+  .ticker-g span{font-size:8px;}
+  .topbar{height:30px;}
+  h1{font-size:14.5px;}
+  .emblem{width:22px;height:22px;}
+  .tag{font-size:7px;padding:1px 4px;}
+  .sound-btn{width:28px;height:28px;}
+  .rank-btn{height:28px;padding:0 7px;font-size:9px;}
+  .rank-btn .rk{font-size:12px;}
+  .status{height:22px;font-size:8.5px;}
+  .status .b-title{font-size:10.5px;}
+  .board{padding:4px 6px 3px;}
+  .bigroad,.bead{height:60px;}
+  .counters{font-size:8px;}
+  .pairs{gap:4px;}
+  .pair{height:24px;font-size:8px;}
+  .bets{height:64px;gap:4px;}
+  .bet-zone .z-name{font-size:11px;}
+  .bet-zone .z-pay{font-size:8px;}
+  .bet-zone .z-score{font-size:18px;}
+  .chip{width:31px;height:31px;}
+  .chip .face{font-size:8px;}
+  .actions .btn{height:31px;font-size:11px;}
+  .balrow{height:18px;}
+  .balrow .val{font-size:13px;}
+  .balrow .lbl{font-size:8px;}
+  .foot{font-size:7px;}
+  .ring{width:68px;height:68px;top:70%;}
+  .ring .n{font-size:24px;}
+  .table-edge{height:64px;}
+  .cards{bottom:6px;height:50px;}
+  .stage-card{width:36px;height:52px;}
+  .sc{bottom:60px;height:22px;font-size:13px;min-width:27px;padding:0 7px;}
+  .hand{bottom:50px;width:42px;height:42px;}
+  .stage-floor{bottom:58px;}
+  .shoe{top:5px;left:7px;}
 }
 
 </style>
@@ -404,6 +511,7 @@ h1{
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 </head>
 <body>
 <div id="app">
@@ -422,6 +530,8 @@ h1{
         <span class="tag">무료 연습 게임</span>
       </div>
     </div>
+    <div class="head-btns">
+    <button id="rankBtn" class="rank-btn" aria-label="실시간 랭킹 보기"><span class="rk" aria-hidden="true">🏆</span><span>랭킹</span></button>
     <button id="soundBtn" class="sound-btn" aria-label="사운드 켜기/끄기" aria-pressed="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4Z" fill="currentColor" stroke="none"/>
@@ -429,6 +539,7 @@ h1{
         <path class="w2" d="M18 5.9a8.5 8.5 0 0 1 0 12.2"/>
       </svg>
     </button>
+    </div>
   </div>
 
   <!-- 딜러 스테이지 -->
@@ -553,6 +664,19 @@ h1{
   <div class="foot">100% 오프라인 연습용 · 실제 금전 거래 및 충전·환전 없음</div>
 
   <div id="toast" role="status"></div>
+</div>
+
+<!-- 실시간 TOP 10 랭킹 (무료 연습 칩) -->
+<div id="rankModal" role="dialog" aria-modal="true" aria-labelledby="rankTitle" aria-hidden="true">
+  <div class="rank-sheet">
+    <div class="rank-head">
+      <h2 id="rankTitle">🏆 실시간 랭킹 TOP 10</h2>
+      <button class="rank-close" id="rankClose" aria-label="랭킹 닫기">✕</button>
+    </div>
+    <div class="rank-me" id="rankMe"><span>랭킹을 불러오는 중…</span></div>
+    <ol class="rank-list" id="rankList"></ol>
+    <p class="rank-note">가상 연습 칩 기준 · 실제 금전 거래 없음</p>
+  </div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1108,6 +1232,7 @@ h1{
     addRoad(round.winner);
     renderRoad();
     saveState();
+    pushRankSoon();
 
     const winZone = round.winner === 'P' ? 'player' : round.winner === 'B' ? 'banker' : 'tie';
     Object.entries(el.zones).forEach(([k, z]) => {
@@ -1184,6 +1309,120 @@ h1{
     soundBtn.querySelector('.w2').style.display = state.sound ? '' : 'none';
     if (state.sound) sfx('chip');
   });
+
+  /* ---------------- 실시간 랭킹 (무료 연습 칩) ---------------- */
+  const RANK_API = 'https://mungge-shop.vercel.app/api/baccarat-rank';
+  const rankEl = { modal: $('#rankModal'), list: $('#rankList'), me: $('#rankMe'), btn: $('#rankBtn'), close: $('#rankClose') };
+
+  function tgInitData() {
+    try { const wa = window.Telegram && window.Telegram.WebApp; return (wa && wa.initData) || ''; } catch (e) { return ''; }
+  }
+  /* 텔레그램 밖(홈화면 앱·APK)에서도 랭킹을 쓸 수 있게 기기별 익명 id — 실명·전화번호 없음 */
+  function deviceId() {
+    try {
+      let v = localStorage.getItem('mungge-baccarat-id');
+      if (!v || !/^[A-Za-z0-9_-]{6,40}$/.test(v)) {
+        v = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('mungge-baccarat-id', v);
+      }
+      return v;
+    } catch (e) { return ''; }
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  let rankBusy = false;
+  async function syncRank() {
+    const initData = tgInitData();
+    const id = deviceId();
+    if (!initData && !id) throw new Error('no_id');
+    const payload = { balance: Math.round(state.balance), id };
+    if (initData) payload.initData = initData;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+    let j = null;
+    try {
+      const r = await fetch(RANK_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      j = await r.json();
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+    if (!j || !j.ok) throw new Error((j && j.error) || 'bad_response');
+    return j;
+  }
+
+  function renderRank(j) {
+    const me = j && j.me;
+    if (me && me.rank) {
+      rankEl.me.innerHTML = '<span>내 순위 <b>' + me.rank + '위</b></span>'
+        + '<span class="rsub">' + fmt(me.balance || 0) + '원 · 참가 ' + fmt(j.total || 0) + '명</span>';
+    } else {
+      rankEl.me.innerHTML = '<span>아직 내 순위가 없어요</span><span class="rsub">한 판만 플레이하면 등록됩니다</span>';
+    }
+    const top = (j && j.top) || [];
+    if (!top.length) {
+      rankEl.list.innerHTML = '<li class="rank-empty">아직 랭커가 없습니다.<br>첫 번째 랭커가 되어 보세요!</li>';
+      return;
+    }
+    rankEl.list.innerHTML = top.map(t => {
+      const no = t.rank === 1 ? '🥇' : t.rank === 2 ? '🥈' : t.rank === 3 ? '🥉' : String(t.rank);
+      return '<li class="rank-row' + (t.me ? ' me' : '') + (t.rank <= 3 ? ' top' + t.rank : '') + '">'
+        + '<span class="no">' + no + '</span>'
+        + '<span class="nm">' + escapeHtml(t.name || '플레이어') + '</span>'
+        + '<span class="bl">' + fmt(t.balance || 0) + '원</span></li>';
+    }).join('');
+  }
+
+  async function openRank() {
+    rankEl.modal.classList.add('on');
+    rankEl.modal.setAttribute('aria-hidden', 'false');
+    if (rankBusy) return;
+    rankBusy = true;
+    if (!rankEl.list.children.length) rankEl.list.innerHTML = '<li class="rank-empty">랭킹을 불러오는 중…</li>';
+    try {
+      renderRank(await syncRank());
+    } catch (e) {
+      rankEl.me.innerHTML = '<span>랭킹 서버에 연결할 수 없습니다</span><span class="rsub">잠시 후 다시 열어 주세요</span>';
+      if (!rankEl.list.querySelector('.rank-row')) {
+        rankEl.list.innerHTML = '<li class="rank-empty">지금은 랭킹을 불러오지 못했어요.<br>게임은 그대로 즐길 수 있습니다.</li>';
+      }
+    } finally {
+      rankBusy = false;
+    }
+  }
+  function closeRank() {
+    rankEl.modal.classList.remove('on');
+    rankEl.modal.setAttribute('aria-hidden', 'true');
+  }
+
+  /* 라운드 정산 후 조용히 한 번 동기화 (연속 회차는 4초에 한 번만) */
+  let rankPushTimer = null;
+  function pushRankSoon() {
+    if (rankPushTimer) return;
+    rankPushTimer = setTimeout(() => { rankPushTimer = null; syncRank().catch(() => {}); }, 4000);
+  }
+
+  if (rankEl.btn) rankEl.btn.addEventListener('click', openRank);
+  if (rankEl.close) rankEl.close.addEventListener('click', closeRank);
+  if (rankEl.modal) rankEl.modal.addEventListener('click', e => { if (e.target === rankEl.modal) closeRank(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRank(); });
+
+  /* 텔레그램 미니앱: 전체 높이로 열고 화면 높이를 CSS 변수(--tgvh)로 동기화 */
+  (function () {
+    const wa = (window.Telegram && window.Telegram.WebApp) || null;
+    if (!wa) return;
+    try { wa.ready(); wa.expand(); } catch (e) {}
+    try { if (wa.setHeaderColor) wa.setHeaderColor('#061b14'); } catch (e) {}
+    const applyH = () => { try { if (wa.viewportHeight) document.documentElement.style.setProperty('--tgvh', wa.viewportHeight + 'px'); } catch (e) {} };
+    applyH();
+    try { if (wa.onEvent) wa.onEvent('viewportChanged', applyH); } catch (e) {}
+  })();
 
   /* ---------------- boot ---------------- */
   const restored = loadState();
