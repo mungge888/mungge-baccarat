@@ -844,6 +844,7 @@ h1{
     betMs: 10000,
     cycleMs: 18000,
     lastFetchAt: 0,
+    lastTickAt: 0,
     revealed: 0,              // 카드를 연 회차
     shown: null,              // { roundId, p: [{r,s}], b: [...] }
     local: null,              // { roundId, winner, pairP, pairB }
@@ -1521,6 +1522,7 @@ h1{
   let tickTimer = null;
   function tableTick() {
     if (!state.synced) return;
+    state.lastTickAt = Date.now();
     const t = timing();
     if (t.roundId !== state.round) {
       enterRound(t);
@@ -1891,6 +1893,8 @@ h1{
       const road = winnersNow();
       return {
         roundId: state.round,
+        liveRound: t ? t.roundId : null,
+        tickAge: state.lastTickAt ? Date.now() - state.lastTickAt : null,
         phase: state.phase,
         betting: t ? t.betting : null,
         remainingMs: t ? Math.round(t.remaining) : null,

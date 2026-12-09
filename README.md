@@ -38,7 +38,7 @@
 | --- | --- |
 | `index.html` | 게임 전체(HTML/CSS/JS/폰트 내장). 공용 테이블 서버와 통신 |
 | `manifest.json` | PWA 매니페스트 (`멍게의 바카라`, standalone, #061b14) |
-| `sw.js` | 캐시 서비스워커 v11 (문서는 네트워크 우선 → 항상 최신) |
+| `sw.js` | 캐시 서비스워커 v12 (문서는 네트워크 우선 → 항상 최신) |
 | `icons/` | 홈 화면·런처 아이콘 (골드 멍게 엠블럼 + 에메랄드 배경) |
 | `android/` | 순수 Android WebView 래퍼 (`com.mungge.baccarat`, assets에 앱 셸 내장) |
 | `.github/workflows/build-apk.yml` | GitHub Actions로 debug APK 빌드 |
