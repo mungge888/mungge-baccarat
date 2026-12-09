@@ -1532,7 +1532,10 @@ h1{
       renderClock(t.remaining);
     } else {
       renderClock(0);
-      if (state.revealed !== t.roundId && !revealBusy && state.phase !== 'dealing') requestReveal(t.roundId);
+      if (state.revealed !== t.roundId && !revealBusy && state.phase !== 'dealing') {
+        if (el.idleText.textContent !== '공용 테이블 · 카드 오픈') el.idleText.textContent = '공용 테이블 · 카드 오픈';
+        requestReveal(t.roundId);
+      }
     }
   }
 
