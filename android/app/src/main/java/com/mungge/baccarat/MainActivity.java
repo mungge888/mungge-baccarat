@@ -2,9 +2,12 @@ package com.mungge.baccarat;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -14,6 +17,7 @@ import android.webkit.WebViewClient;
  *
  * 앱 셸(index.html, 폰트·이미지·스크립트 포함)을 assets/ 에 내장하고
  * WebView 로 띄운다. 인터넷 권한이 없으므로 외부 통신은 불가능하다.
+ * 화면의 텔레그램 링크(t.me/mungge888)만 기기 브라우저로 넘겨 연다.
  */
 public class MainActivity extends Activity {
 
@@ -35,11 +39,13 @@ public class MainActivity extends Activity {
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
+        s.setDomStorageEnabled(true);              // localStorage(머니·기록 저장) 사용
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(false);
         s.setAllowFileAccessFromFileURLs(false);
         s.setAllowUniversalAccessFromFileURLs(false);
+        s.setSupportMultipleWindows(false);
+        s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
@@ -47,7 +53,34 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request != null ? request.getUrl() : null;
+                if (uri == null) return false;
+                String scheme = uri.getScheme();
+                if (scheme == null || scheme.startsWith("file")) {
+                    return false;   // 내장 앱 셸은 WebView 안에서
+                }
+                // http/https/t.me 등 외부 링크는 기기 브라우저로 (앱은 그대로 유지)
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                } catch (Exception ignored) {
+                }
+                return true;
+            }
+
+            @SuppressWarnings("deprecation")
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (url == null || url.startsWith("file:")) return false;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignored) {
+                }
+                return true;
+            }
+        });
         web.setKeepScreenOn(true);
         setContentView(web);
 
@@ -71,6 +104,18 @@ public class MainActivity extends Activity {
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (web != null) web.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
     }
 
     @Override
