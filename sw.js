@@ -1,11 +1,12 @@
 /* 멍게의 바카라 — 오프라인 캐시
    앱 셸 전체가 index.html 한 파일에 들어 있어 캐시 하나면 오프라인에서도 실행된다.
    문서 요청은 네트워크 우선(업데이트 반영), 실패하면 캐시 → 오프라인에서도 뜬다. */
-const CACHE = 'mungge-baccarat-v1';
+const CACHE = 'mungge-baccarat-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './dealer.webp',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png'
