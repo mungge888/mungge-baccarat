@@ -61,11 +61,6 @@ h1{
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 1px 0 rgba(0,0,0,.5));
 }
-.tag{
-  font-size:8px;font-weight:700;letter-spacing:.5px;color:rgba(247,231,182,.82);
-  border:1px solid rgba(216,182,101,.42);border-radius:20px;padding:2px 5px;white-space:nowrap;
-  background:rgba(216,182,101,.08);
-}
 .sound-btn{
   width:31px;height:31px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(216,182,101,.28);
   background:rgba(255,255,255,.04);color:var(--gold-2);display:grid;place-items:center;cursor:pointer;transition:.18s;
@@ -76,34 +71,35 @@ h1{
 
 /* ---------- dealer stage ---------- */
 .stage{
+  --dealer-x:37%;
   position:relative;flex:1 1 0;min-width:0;min-height:135px;max-height:352px;border-radius:16px;overflow:hidden;
   border:1px solid rgba(216,182,101,.42);
   background:
-    radial-gradient(66% 52% at 50% 40%,rgba(216,182,101,.24),rgba(216,182,101,0) 72%),
+    radial-gradient(66% 52% at var(--dealer-x) 40%,rgba(216,182,101,.24),rgba(216,182,101,0) 72%),
     radial-gradient(120% 88% at 50% 102%,#175f45 0%,#0a2f22 58%,#051710 100%);
   box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.4);
 }
 .stage-bg{
-  position:absolute;left:50%;bottom:30px;height:calc(100% - 4px);max-height:258px;width:auto;object-fit:contain;
+  position:absolute;left:var(--dealer-x);bottom:30px;height:calc(100% - 4px);max-height:258px;width:auto;object-fit:contain;
   transform:translateX(-50%);transition:transform .6s cubic-bezier(.3,.9,.4,1);
   filter:drop-shadow(0 14px 20px rgba(0,0,0,.55));
 }
 .stage::before{
-  content:'';position:absolute;left:50%;top:38%;width:270px;height:270px;transform:translate(-50%,-50%);
+  content:'';position:absolute;left:var(--dealer-x);top:38%;width:270px;height:270px;transform:translate(-50%,-50%);
   border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(216,182,101,.28) 0%,rgba(216,182,101,.11) 40%,rgba(216,182,101,0) 70%);
 }
 .halo{
-  position:absolute;left:50%;top:38%;width:206px;height:206px;transform:translate(-50%,-50%);
+  position:absolute;left:var(--dealer-x);top:38%;width:206px;height:206px;transform:translate(-50%,-50%);
   border-radius:50%;pointer-events:none;
   border:1px solid rgba(216,182,101,.34);
   box-shadow:0 0 26px rgba(216,182,101,.20),inset 0 0 30px rgba(216,182,101,.12);
 }
 .stage-floor{
-  position:absolute;left:50%;bottom:70px;width:190px;height:20px;transform:translateX(-50%);
+  position:absolute;left:var(--dealer-x);bottom:70px;width:190px;height:20px;transform:translateX(-50%);
   background:radial-gradient(ellipse,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);pointer-events:none;
 }
-.stage.zoom .stage-bg{transform:translateX(-50%) scale(1.1) translateY(4px);}
+.stage.zoom .stage-bg{transform:translateX(-50%) scale(1.06) translateY(4px);}
 .stage::after{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(3,14,10,.28) 0%,rgba(3,14,10,0) 34%,rgba(3,14,10,.5) 74%,rgba(3,14,10,.92) 100%);
@@ -119,7 +115,7 @@ h1{
 
 /* countdown ring */
 .ring{
-  position:absolute;left:50%;top:76%;transform:translate(-50%,-50%);z-index:4;
+  position:absolute;left:var(--dealer-x);top:76%;transform:translate(-50%,-50%);z-index:4;
   width:86px;height:86px;display:grid;place-items:center;transition:opacity .28s,transform .28s;
 }
 .ring svg{position:absolute;inset:0;transform:rotate(-90deg);}
@@ -380,10 +376,6 @@ h1{
 @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(4px);}60%{transform:translateX(-3px);}80%{transform:translateX(2px);}}
 .shake{animation:shake .34s;}
 
-.foot{
-  flex:0 0 auto;margin-top:auto;padding:2px 0 0;text-align:center;
-  font-size:8px;letter-spacing:.4px;color:rgba(216,182,101,.42);font-weight:700;
-}
 
 /* ---------- header buttons ---------- */
 .head-btns{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
@@ -440,6 +432,63 @@ h1{
 .rank-empty{padding:18px 6px;text-align:center;font-size:10.5px;line-height:1.5;color:rgba(244,236,220,.6);font-weight:700;}
 .rank-note{margin:8px 0 0;text-align:center;font-size:8px;letter-spacing:.3px;color:rgba(216,182,101,.45);font-weight:700;}
 
+/* ---------- 딜러 스테이지 우측 상시 랭킹 위젯 ---------- */
+.rank-side{
+  position:absolute;top:8px;right:8px;z-index:8;
+  width:112px;max-height:calc(100% - 116px);min-height:0;
+  display:flex;flex-direction:column;border-radius:11px;overflow:hidden;
+  border:1px solid rgba(216,182,101,.5);
+  background:linear-gradient(165deg,rgba(10,52,40,.74) 0%,rgba(6,29,22,.8) 60%,rgba(4,19,14,.84) 100%);
+  -webkit-backdrop-filter:blur(6px) saturate(1.15);backdrop-filter:blur(6px) saturate(1.15);
+  box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(0,0,0,.25);
+  color:var(--cream);cursor:pointer;font-family:inherit;text-align:left;
+  transition:transform .16s,box-shadow .24s;
+}
+.rank-side:active{transform:scale(.985);}
+.rs-head{
+  display:flex;align-items:center;justify-content:space-between;gap:2px;flex:0 0 auto;
+  padding:4px 5px 3px;border-bottom:1px solid rgba(216,182,101,.3);
+  background:linear-gradient(180deg,rgba(216,182,101,.24),rgba(216,182,101,.05));
+}
+.rs-t{font-size:7.5px;font-weight:800;letter-spacing:.1px;color:#ffe9b8;white-space:nowrap;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);}
+.rs-live{display:flex;align-items:center;gap:2px;font-size:5px;font-weight:800;letter-spacing:.5px;color:#7ff0bb;}
+.rs-live i{width:3.5px;height:3.5px;border-radius:50%;background:#43e08a;
+  box-shadow:0 0 5px rgba(67,224,138,.95);animation:rsLive 1.7s infinite;}
+@keyframes rsLive{0%,100%{opacity:1;}50%{opacity:.25;}}
+.rs-list{
+  list-style:none;margin:0;padding:2px;flex:1 1 auto;min-height:0;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  display:flex;flex-direction:column;gap:1px;
+}
+.rs-list::-webkit-scrollbar{display:none;}
+.rs-row{
+  display:grid;grid-template-columns:11px minmax(0,1fr) auto;align-items:center;gap:2px;
+  padding:1.5px 3px;border-radius:4px;font-size:7.5px;line-height:1.3;
+  background:rgba(255,255,255,.035);
+}
+.rs-row .no{font-size:7px;font-weight:800;text-align:center;color:rgba(216,182,101,.85);
+  font-variant-numeric:tabular-nums;line-height:1;}
+.rs-row .nm{font-weight:700;color:rgba(244,236,220,.94);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rs-row .bl{font-size:7px;font-weight:800;color:#ffe9b8;font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+.rs-row.r1{background:linear-gradient(90deg,rgba(255,214,92,.3),rgba(216,182,101,.1));
+  border:1px solid rgba(255,215,94,.55);box-shadow:0 0 8px rgba(255,205,80,.18);}
+.rs-row.r2{background:linear-gradient(90deg,rgba(226,230,238,.22),rgba(216,182,101,.06));
+  border:1px solid rgba(216,219,226,.38);}
+.rs-row.r3{background:linear-gradient(90deg,rgba(226,164,108,.24),rgba(216,182,101,.06));
+  border:1px solid rgba(224,160,106,.42);}
+.rs-row.r1 .no,.rs-row.r1 .bl{color:#ffe9a8;}
+.rs-row.me{box-shadow:inset 0 0 0 1.5px rgba(247,231,182,.85);}
+.rs-empty{padding:7px 4px;text-align:center;font-size:7px;line-height:1.45;
+  color:rgba(244,236,220,.62);font-weight:700;letter-spacing:0;}
+/* 아래에 더 있으면 흐림 + 화살표로 알린다 */
+.rs-fade{position:absolute;left:1px;right:1px;bottom:1px;height:16px;border-radius:0 0 10px 10px;
+  pointer-events:none;opacity:0;transition:opacity .18s;
+  background:linear-gradient(180deg,rgba(5,24,18,0),rgba(4,19,14,.94) 72%);}
+.rank-side.more .rs-fade{opacity:1;}
+.rs-fade::after{content:'▾';position:absolute;left:0;right:0;bottom:0;text-align:center;
+  font-size:6.5px;line-height:1;color:rgba(240,211,144,.85);}
+
 /* ---------- small screens ---------- */
 @media (max-height:820px){
   #app{gap:5px;}
@@ -456,6 +505,9 @@ h1{
   .chip{width:36px;height:36px;}
   .actions .btn{height:36px;}
   .rank-btn{height:29px;font-size:9.5px;}
+  .rank-side{width:106px;max-height:calc(100% - 108px);}
+  .rs-row{font-size:7px;padding:1px 2px;}
+  .rs-row .bl{font-size:6.5px;}
   .ring{width:78px;height:78px;top:72%;}
   .ring .n{font-size:28px;}
 }
@@ -466,10 +518,14 @@ h1{
   .topbar{height:30px;}
   h1{font-size:14.5px;}
   .emblem{width:22px;height:22px;}
-  .tag{font-size:7px;padding:1px 4px;}
   .sound-btn{width:28px;height:28px;}
   .rank-btn{height:28px;padding:0 7px;font-size:9px;}
   .rank-btn .rk{font-size:12px;}
+  .rank-side{width:104px;max-height:calc(100% - 100px);border-radius:9px;}
+  .rs-head{padding:3px 4px 2px;}
+  .rs-t{font-size:7px;}
+  .rs-row{font-size:7.1px;padding:1px 2px;grid-template-columns:10px minmax(0,1fr) auto;}
+  .rs-row .bl{font-size:6.9px;}
   .status{height:22px;font-size:8.5px;}
   .status .b-title{font-size:10.5px;}
   .board{padding:4px 6px 3px;}
@@ -487,7 +543,6 @@ h1{
   .balrow{height:18px;}
   .balrow .val{font-size:13px;}
   .balrow .lbl{font-size:8px;}
-  .foot{font-size:7px;}
   .ring{width:68px;height:68px;top:70%;}
   .ring .n{font-size:24px;}
   .table-edge{height:64px;}
@@ -527,7 +582,6 @@ h1{
       <svg class="emblem" aria-hidden="true"><use href="#shell"/></svg>
       <div class="brand-txt">
         <h1>멍게의 바카라</h1>
-        <span class="tag">무료 연습 게임</span>
       </div>
     </div>
     <div class="head-btns">
@@ -587,6 +641,17 @@ h1{
       <circle cx="40.5" cy="45" r="1.7" fill="#c2631f" opacity=".55"/>
       <circle cx="32" cy="18" r="2.1" fill="#c2631f" opacity=".45"/>
     </svg>
+
+    <!-- 오른쪽 상시 실시간 랭킹 (탭하면 크게 보기) -->
+    <div class="rank-side" id="rankSide" role="button" tabindex="0"
+         aria-label="실시간 랭킹 TOP 10 · 눌러서 크게 보기">
+      <div class="rs-head">
+        <span class="rs-t">🏆 TOP 10</span>
+        <span class="rs-live" aria-hidden="true"><i></i>LIVE</span>
+      </div>
+      <ol class="rs-list" id="rankSideList"><li class="rs-empty">불러오는 중…</li></ol>
+      <div class="rs-fade" aria-hidden="true"></div>
+    </div>
   </section>
 
   <!-- 결과 / 안내 -->
@@ -660,8 +725,6 @@ h1{
       <button id="refillBtn">무료 칩 리필</button>
     </div>
   </section>
-
-  <div class="foot">100% 오프라인 연습용 · 실제 금전 거래 및 충전·환전 없음</div>
 
   <div id="toast" role="status"></div>
 </div>
@@ -1386,7 +1449,7 @@ h1{
     rankBusy = true;
     if (!rankEl.list.children.length) rankEl.list.innerHTML = '<li class="rank-empty">랭킹을 불러오는 중…</li>';
     try {
-      renderRank(await syncRank());
+      applyRank(await syncRank());
     } catch (e) {
       rankEl.me.innerHTML = '<span>랭킹 서버에 연결할 수 없습니다</span><span class="rsub">잠시 후 다시 열어 주세요</span>';
       if (!rankEl.list.querySelector('.rank-row')) {
@@ -1405,13 +1468,114 @@ h1{
   let rankPushTimer = null;
   function pushRankSoon() {
     if (rankPushTimer) return;
-    rankPushTimer = setTimeout(() => { rankPushTimer = null; syncRank().catch(() => {}); }, 4000);
+    rankPushTimer = setTimeout(() => { rankPushTimer = null; syncRank().then(applyRank).catch(() => {}); }, 4000);
   }
 
   if (rankEl.btn) rankEl.btn.addEventListener('click', openRank);
   if (rankEl.close) rankEl.close.addEventListener('click', closeRank);
   if (rankEl.modal) rankEl.modal.addEventListener('click', e => { if (e.target === rankEl.modal) closeRank(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRank(); });
+
+  /* ---------------- 오른쪽 상시 랭킹 위젯 ---------------- */
+  const RANK_TOP_KEY = 'mungge-baccarat-rank-top';
+  const rankSideEl = { box: $('#rankSide'), list: $('#rankSideList') };
+
+  /* 좁은 위젯용 짧은 금액 표기: 1,250,000 → 125만 */
+  function fmtShort(v) {
+    const n = Math.max(0, Math.round(Number(v) || 0));
+    if (n >= 100000000) { const e = n / 100000000; return (e >= 10 ? Math.round(e) : Math.round(e * 10) / 10) + '억'; }
+    if (n >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만';
+    return fmt(n);
+  }
+
+  function renderRankSide(top) {
+    if (!rankSideEl.list) return;
+    const list = Array.isArray(top) ? top.slice(0, 10) : [];
+    if (!list.length) {
+      rankSideEl.list.innerHTML = '<li class="rs-empty">아직 랭커가 없어요</li>';
+      return;
+    }
+    rankSideEl.list.scrollTop = 0;
+    rankSideEl.list.innerHTML = list.map(t => {
+      const no = t.rank === 1 ? '🥇' : t.rank === 2 ? '🥈' : t.rank === 3 ? '🥉' : String(t.rank);
+      return '<li class="rs-row' + (t.rank <= 3 ? ' r' + t.rank : '') + (t.me ? ' me' : '') + '">'
+        + '<span class="no">' + no + '</span>'
+        + '<span class="nm">' + escapeHtml(t.name || '플레이어') + '</span>'
+        + '<span class="bl">' + fmtShort(t.balance) + '</span></li>';
+    }).join('');
+    updateSideFade();
+  }
+
+  /* 목록이 잘려 있으면 아래 흐림 표시 (끝까지 내리면 사라짐) */
+  function updateSideFade() {
+    if (!rankSideEl.box || !rankSideEl.list) return;
+    const l = rankSideEl.list;
+    const more = l.scrollHeight - l.scrollTop - l.clientHeight > 2;
+    rankSideEl.box.classList.toggle('more', more);
+  }
+
+  function cacheRankTop(top) {
+    try { localStorage.setItem(RANK_TOP_KEY, JSON.stringify((top || []).slice(0, 10))); } catch (e) {}
+  }
+  function readCachedRankTop() {
+    try { const v = JSON.parse(localStorage.getItem(RANK_TOP_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+
+  /* 한 번 받은 랭킹을 모달과 위젯에 함께 반영 */
+  function applyRank(j) {
+    renderRank(j);
+    const top = (j && j.top) || [];
+    renderRankSide(top);
+    if (top.length) cacheRankTop(top);
+    return j;
+  }
+
+  /* 내 기록을 올리지 않는 읽기 전용 조회 (위젯 자동 갱신용) */
+  async function readRank() {
+    const id = deviceId();
+    if (!id) throw new Error('no_id');
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+    let j = null;
+    try {
+      const r = await fetch(RANK_API + '?id=' + encodeURIComponent(id), { signal: ctrl ? ctrl.signal : undefined });
+      j = await r.json();
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+    if (!j || !j.ok) throw new Error((j && j.error) || 'bad_response');
+    return j;
+  }
+
+  let sideBusy = false;
+  async function loadRankSide() {
+    if (sideBusy) return;
+    sideBusy = true;
+    try {
+      applyRank(await readRank());
+    } catch (e) {
+      if (rankSideEl.list && !rankSideEl.list.querySelector('.rs-row')) {
+        rankSideEl.list.innerHTML = '<li class="rs-empty">랭킹 연결 대기 중<br>게임은 그대로 즐길 수 있어요</li>';
+      }
+    } finally {
+      sideBusy = false;
+    }
+  }
+
+  if (rankSideEl.box) {
+    renderRankSide(readCachedRankTop());     // 켜자마자 지난 순위부터 보여 준다
+    rankSideEl.list.addEventListener('scroll', updateSideFade, { passive: true });
+    window.addEventListener('resize', updateSideFade);
+    rankSideEl.box.addEventListener('click', openRank);
+    rankSideEl.box.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRank(); }
+    });
+    setTimeout(loadRankSide, 500);
+    setInterval(() => { if (document.visibilityState === 'visible') loadRankSide(); }, 45000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') loadRankSide();
+    });
+  }
 
   /* 텔레그램 미니앱: 전체 높이로 열고 화면 높이를 CSS 변수(--tgvh)로 동기화 */
   (function () {
