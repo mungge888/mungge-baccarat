@@ -1278,23 +1278,23 @@ h1{
         const rtt = t1 - t0;
         const sample = j.serverNow - (t0 + rtt / 2);
         const nowMs = Date.now();
-        if (!state.synced) {
+        if (rtt > 2500) {
+          /* 페이지 로딩·일시 정지로 늦게 잡힌 표본은 버린다 (시계를 크게 흔든다) */
+        } else if (!state.synced) {
           state.offset = sample; state.bestRtt = rtt; state.synced = true; state.syncedAt = nowMs;
-        } else if (rtt <= 1500) {
-          const drift = sample - state.offset;
-          if (nowMs - state.syncedAt < 6000 && rtt <= state.bestRtt) {
-            /* 접속 직후 몇 초는 가장 빠른 표본으로 맞춘다 */
-            state.offset = sample; state.bestRtt = Math.min(state.bestRtt, rtt);
-          } else if (Math.abs(drift) <= 1200) {
-            state.offset = sample; state.bestRtt = Math.min(state.bestRtt, rtt);
-            state.jumpSample = null; state.jumpCount = 0;
-          } else if (state.jumpSample !== null && Math.abs(sample - state.jumpSample) < 400) {
-            /* 기기 시계가 실제로 크게 바뀐 경우 — 3번 연속 같은 값이면 받아들인다 */
-            state.jumpCount += 1;
-            if (state.jumpCount >= 3) { state.offset = sample; state.jumpSample = null; state.jumpCount = 0; }
-          } else {
-            state.jumpSample = sample; state.jumpCount = 1;
-          }
+        } else if (state.bestRtt === null || rtt < state.bestRtt) {
+          /* 지금까지 중 가장 빠른 왕복 = 가장 정확한 표본 → 그대로 맞춘다 */
+          state.offset = sample; state.bestRtt = rtt;
+          state.jumpSample = null; state.jumpCount = 0;
+        } else if (Math.abs(sample - state.offset) <= 1200) {
+          state.offset = sample;
+          state.jumpSample = null; state.jumpCount = 0;
+        } else if (state.jumpSample !== null && Math.abs(sample - state.jumpSample) < 400) {
+          /* 기기 시계가 실제로 크게 바뀐 경우 — 3번 연속 같은 값이면 받아들인다 */
+          state.jumpCount += 1;
+          if (state.jumpCount >= 3) { state.offset = sample; state.jumpSample = null; state.jumpCount = 0; }
+        } else {
+          state.jumpSample = sample; state.jumpCount = 1;
         }
         if (j.epoch) state.epoch = j.epoch;
         if (j.betMs) state.betMs = j.betMs;
