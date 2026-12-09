@@ -235,11 +235,16 @@ h1{
 }
 /* 빅로드 · 비드로드 공통: 연회색 정사각 격자 (셀 사이 1px 선), 셀은 정사각 유지 */
 .bigroad,.bead{
-  display:grid;gap:1px;border-radius:6px;overflow:hidden;
+  display:grid;gap:1px;border-radius:6px;overflow:hidden;height:87px;
   background:#d8d5cb;border:1px solid #cbc7ba;
 }
-.bigroad{grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:3/1;}
-.bead{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1/1;}
+.bigroad{grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(4,1fr);}
+.bead{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);}
+/* aspect-ratio 를 지원하는 웹뷰에서는 폭에 맞춰 셀을 정사각으로 */
+@supports (aspect-ratio: 1 / 1){
+  .bigroad{height:auto;aspect-ratio:3 / 1;}
+  .bead{height:auto;aspect-ratio:1 / 1;}
+}
 .bigroad .rc,.bead .bd{position:relative;display:grid;place-items:center;background:#fffdf7;}
 /* 원형 마커는 셀 정중앙에 꽉 차게 */
 .bigroad .rc i,.bead .bd i{
