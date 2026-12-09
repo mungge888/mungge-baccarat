@@ -170,14 +170,20 @@ h1{
   backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 7px rgba(0,0,0,.5);}
 .stage-card .cf{transform:rotateY(180deg);}
 .stage-card svg{display:block;width:100%;height:100%;}
+/* 카드 옆 실시간 점수 배지 */
 .sc{
-  display:none;position:absolute;bottom:56px;z-index:5;min-width:22px;height:22px;padding:0 5px;border-radius:11px;
-  place-items:center;font-size:12px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
-  background:rgba(0,0,0,.55);border:1px solid rgba(216,182,101,.45);opacity:0;transition:.25s;
+  position:absolute;bottom:74px;z-index:6;display:none;min-width:32px;height:27px;padding:0 10px;border-radius:9px;
+  align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;
+  font-variant-numeric:tabular-nums;letter-spacing:-.2px;line-height:1;
+  border:1.5px solid rgba(255,255,255,.9);
+  opacity:0;transform:translateY(4px);transition:opacity .22s ease,transform .22s ease,background .25s;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
 }
-.sc.on{opacity:1;}
-.sc.pl{left:9px;}
-.sc.ba{right:9px;}
+.sc.on{display:flex;opacity:1;transform:none;}
+.sc.pl{left:10px;background:linear-gradient(180deg,#4f96ff 0%,#2f6fd0 48%,#1b4a92 100%);
+  box-shadow:0 3px 9px rgba(0,0,0,.5),0 0 13px rgba(63,140,245,.55),inset 0 1px 0 rgba(255,255,255,.35);}
+.sc.ba{right:10px;background:linear-gradient(180deg,#f2695f 0%,#dd4a42 48%,#93231b 100%);
+  box-shadow:0 3px 9px rgba(0,0,0,.5),0 0 13px rgba(227,85,85,.55),inset 0 1px 0 rgba(255,255,255,.35);}
 
 /* squirt hand */
 .hand{position:absolute;bottom:62px;width:50px;height:50px;z-index:7;opacity:0;pointer-events:none;
@@ -223,35 +229,29 @@ h1{
 /* ---------- score board (white) ---------- */
 .board{
   flex:0 0 auto;min-width:0;background:linear-gradient(180deg,#fdfbf5,#f1ece0);border-radius:12px;
-  padding:6px 7px 5px;display:grid;grid-template-columns:1fr 84px;gap:7px;
+  padding:7px 7px 6px;display:grid;grid-template-columns:3fr 1fr;gap:7px;
   box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.6);
   color:#4a4536;
 }
-.bigroad{
-  display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);
-  gap:2px;height:88px;border-radius:6px;background:
-    repeating-linear-gradient(0deg,rgba(160,150,125,.16) 0 1px,transparent 1px 22px),
-    repeating-linear-gradient(90deg,rgba(160,150,125,.16) 0 1px,transparent 1px 22px),
-    #fffdf7;
-  border:1px solid rgba(160,150,125,.28);padding:2px;
+/* 빅로드 · 비드로드 공통: 연회색 정사각 격자 (셀 사이 1px 선), 셀은 정사각 유지 */
+.bigroad,.bead{
+  display:grid;gap:1px;border-radius:6px;overflow:hidden;
+  background:#d8d5cb;border:1px solid #cbc7ba;
 }
-.bigroad .rc{position:relative;display:grid;place-items:center;}
-.bigroad .rc i{width:13px;height:13px;border-radius:50%;display:block;}
-.bigroad .rc.p i{background:#2f6fd0;box-shadow:inset 0 -1px 2px rgba(0,0,0,.25);}
-.bigroad .rc.b i{background:#d64545;box-shadow:inset 0 -1px 2px rgba(0,0,0,.25);}
-.bigroad .rc.t i{background:#2f9e6b;}
-.bigroad .rc .tie{position:absolute;inset:0;display:grid;place-items:center;}
-.bigroad .rc .tie::before{content:'';width:13px;height:2px;background:#2f9e6b;transform:rotate(-38deg);}
-.bigroad .rc.new i{box-shadow:0 0 0 2px rgba(216,182,101,.9),inset 0 -1px 2px rgba(0,0,0,.25);}
-
-.bead{
-  display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:3px;
-  height:88px;border-radius:6px;background:#fffdf7;border:1px solid rgba(160,150,125,.28);padding:3px;
+.bigroad{grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:3/1;}
+.bead{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1/1;}
+.bigroad .rc,.bead .bd{position:relative;display:grid;place-items:center;background:#fffdf7;}
+/* 원형 마커는 셀 정중앙에 꽉 차게 */
+.bigroad .rc i,.bead .bd i{
+  width:84%;height:84%;border-radius:50%;display:grid;place-items:center;
+  font-size:9px;font-weight:800;color:#fff;font-style:normal;line-height:1;
 }
-.bead .bd{display:grid;place-items:center;}
-.bead .bd i{width:13px;height:13px;border-radius:50%;display:grid;place-items:center;
-  font-size:7px;font-weight:800;color:#fff;font-style:normal;line-height:1;}
-.bead .bd.p i{background:#2f6fd0;} .bead .bd.b i{background:#d64545;} .bead .bd.t i{background:#2f9e6b;}
+.bigroad .rc.p i,.bead .bd.p i{background:#2f6fd0;box-shadow:inset 0 -1px 2px rgba(0,0,0,.28);}
+.bigroad .rc.b i,.bead .bd.b i{background:#d64545;box-shadow:inset 0 -1px 2px rgba(0,0,0,.28);}
+.bigroad .rc.t i,.bead .bd.t i{background:#2f9e6b;box-shadow:inset 0 -1px 2px rgba(0,0,0,.28);}
+.bigroad .rc .tie{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;}
+.bigroad .rc .tie::before{content:'';width:74%;height:2px;background:#2f9e6b;transform:rotate(-40deg);}
+.bigroad .rc.new i{box-shadow:0 0 0 2px rgba(216,182,101,.95),inset 0 -1px 2px rgba(0,0,0,.28);}
 
 .counters{
   grid-column:1/-1;display:flex;align-items:center;gap:5px;font-size:9px;font-weight:800;
@@ -301,13 +301,15 @@ h1{
 .bet-zone .z-amt{font-size:8.5px;font-weight:800;color:#ffe9b8;letter-spacing:0;white-space:nowrap;
   min-height:11px;font-variant-numeric:tabular-nums;}
 .bet-zone .z-score{
-  position:absolute;top:3px;font-size:20px;font-weight:800;color:#fff;opacity:0;
-  text-shadow:0 2px 8px rgba(0,0,0,.55);font-variant-numeric:tabular-nums;transition:.2s;
+  position:absolute;top:1px;font-size:22px;font-weight:800;color:#fff;opacity:0;z-index:3;
+  text-shadow:0 2px 8px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.45);font-variant-numeric:tabular-nums;transition:.2s;
 }
-.bet-zone.player .z-score{left:6px;} .bet-zone.banker .z-score{right:6px;}
+.bet-zone.player .z-score{left:7px;} .bet-zone.banker .z-score{right:7px;}
 .bet-zone.show-score .z-score{opacity:1;}
 .bet-zone.win{box-shadow:0 0 0 2px rgba(255,236,178,.95),0 0 22px rgba(255,214,120,.55),inset 0 0 18px rgba(255,236,178,.25);}
-.bet-zone.dim{opacity:.45;filter:saturate(.6);}
+/* 진 쪽은 덮개로 어둡게 — 결과 점수는 그대로 선명하게 남긴다 */
+.bet-zone.dim{filter:saturate(.5);}
+.bet-zone.dim::before{content:'';position:absolute;inset:0;background:rgba(4,14,10,.44);z-index:1;border-radius:inherit;}
 .bet-zone.locked{opacity:.34;filter:grayscale(.75);cursor:not-allowed;}
 .bet-zone.locked::after{
   content:'LOCK';position:absolute;bottom:5px;right:5px;font-size:6.5px;font-weight:800;letter-spacing:.8px;
@@ -380,8 +382,6 @@ h1{
 /* ---------- small screens ---------- */
 @media (max-height:760px){
   .stage{height:224px;}
-  .board{grid-template-columns:1fr 78px;}
-  .bigroad,.bead{height:76px;}
   .bets{height:78px;}
   .chip{width:38px;height:38px;}
   .btn{height:36px;}
@@ -766,7 +766,8 @@ h1{
   document.querySelectorAll('.bet-zone').forEach(z => { el.zones[z.dataset.bet] = z; });
 
   const RING_C = 2 * Math.PI * 38;
-  const pace = { zoom: 430, step: 320, result: RESULT_MS };
+  /* 카드 한 장 연출 길이: 잡기(grab) → 모서리 까기(peel) → 뒤집기(flip, CSS .34s) */
+  const pace = { zoom: 430, grab: 110, peel: 230, flip: 380, gap: 90, settle: 240, result: RESULT_MS };
   el.ringFg.style.strokeDasharray = String(RING_C);
   state.pairCount = state.pairCount || { p: 0, b: 0 };
   state.counts = state.counts || { p: 0, b: 0, t: 0 };
@@ -836,8 +837,8 @@ h1{
     if (el.deal) el.deal.disabled = !betting;
     el.clear.disabled = !betting || sum === 0;
     el.rebet.disabled = !betting || !state.lastBets;
-    el.zones.player.classList.toggle('locked', state.bets.banker > 0);
-    el.zones.banker.classList.toggle('locked', state.bets.player > 0);
+    el.zones.player.classList.toggle('locked', betting && state.bets.banker > 0);
+    el.zones.banker.classList.toggle('locked', betting && state.bets.player > 0);
   }
 
   function renderShoe() {
@@ -845,27 +846,43 @@ h1{
     el.shoeMeter.style.width = clamp((state.shoe.length / state.shoeStart) * 100, 0, 100) + '%';
   }
 
+  /* 출목표: 빅로드 12열 × 4행, 비드로드 4열 × 4행 — 같은 정사각 셀 규격 */
+  const ROAD_COLS = 12, ROAD_ROWS = 4;
+  const BEAD_COLS = 4, BEAD_ROWS = 4, BEAD_CELLS = BEAD_COLS * BEAD_ROWS;
+
   function renderRoad() {
-    const recent = state.history.slice(-20);
+    const recent = state.history.slice(-BEAD_CELLS);
     el.bead.innerHTML = '';
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < BEAD_CELLS; i++) {
       const w = recent[i];
-      const d = document.createElement('span');
+      const d = document.createElement('div');
       d.className = 'bd' + (w ? ' ' + w.toLowerCase() : '');
+      d.style.gridColumn = String(Math.floor(i / BEAD_ROWS) + 1);
+      d.style.gridRow = String((i % BEAD_ROWS) + 1);
       if (w) d.innerHTML = `<i>${w}</i>`;
       el.bead.appendChild(d);
     }
 
     el.bigroad.innerHTML = '';
-    state.road.forEach((col, ci) => {
-      col.cells.forEach((cell, ri) => {
-        const isNew = ci === state.road.length - 1 && ri === col.cells.length - 1;
+    const cells = [];
+    for (let c = 0; c < ROAD_COLS; c++) {
+      for (let r = 0; r < ROAD_ROWS; r++) {
         const d = document.createElement('div');
-        d.className = 'rc ' + col.w.toLowerCase() + (isNew ? ' new' : '');
-        d.style.gridColumn = String(ci + 1);
-        d.style.gridRow = String(ri + 1);
-        d.innerHTML = '<i></i>' + (cell.ties ? '<span class="tie"></span>' : '');
+        d.className = 'rc';
+        d.style.gridColumn = String(c + 1);
+        d.style.gridRow = String(r + 1);
+        cells.push(d);
         el.bigroad.appendChild(d);
+      }
+    }
+    state.road.forEach((col, ci) => {
+      if (ci >= ROAD_COLS) return;
+      col.cells.forEach((cell, ri) => {
+        if (ri >= ROAD_ROWS) return;
+        const isNew = ci === state.road.length - 1 && ri === col.cells.length - 1;
+        const d = cells[ci * ROAD_ROWS + ri];
+        d.className = 'rc ' + col.w.toLowerCase() + (isNew ? ' new' : '');
+        d.innerHTML = '<i></i>' + (cell.ties ? '<span class="tie"></span>' : '');
       });
     });
 
@@ -886,11 +903,11 @@ h1{
       return;
     }
     const last = state.road[state.road.length - 1];
-    if (last && last.w === w && last.cells.length < 5) {
+    if (last && last.w === w && last.cells.length < ROAD_ROWS) {
       last.cells.push({ ties: 0 });
     } else {
       state.road.push({ w, cells: [{ ties: 0 }] });
-      if (state.road.length > 6) state.road.shift();
+      if (state.road.length > ROAD_COLS) state.road.shift();
     }
   }
 
@@ -1013,6 +1030,20 @@ h1{
     renderClock(left);
   }
 
+  /* 오픈된 카드만 합산한 실시간 점수 (카드 옆 배지 + 베팅존 숫자) */
+  function renderLiveScores(pList, bList) {
+    if (pList.length) {
+      const t = String(handTotal(pList));
+      el.scPl.textContent = t; el.scPl.classList.add('on');
+      el.pScore.textContent = t; el.zones.player.classList.add('show-score');
+    }
+    if (bList.length) {
+      const t = String(handTotal(bList));
+      el.scBa.textContent = t; el.scBa.classList.add('on');
+      el.bScore.textContent = t; el.zones.banker.classList.add('show-score');
+    }
+  }
+
   /* ---------------- deal ---------------- */
   async function deal() {
     if (state.phase !== 'betting') return;
@@ -1034,8 +1065,10 @@ h1{
 
     const round = buildRound();
     const pList = [], bList = [];
+    const lastStep = round.order.length - 1;
 
-    for (const step of round.order) {
+    for (let i = 0; i <= lastStep; i++) {
+      const step = round.order[i];
       const isP = step.side === 'P';
       const row = isP ? el.pCards : el.bCards;
       const c = makeCardEl(step.card);
@@ -1044,18 +1077,18 @@ h1{
 
       // ① 멍게 손이 모서리를 잡고 ② 카드 모서리를 까서 숫자가 비치고 ③ 뒤집혀 오픈
       popHand(isP);
-      await sleep(120);
+      await sleep(pace.grab);
       c.classList.add(isP ? 'peel-pl' : 'peel-ba');
       sfx('flip');
-      await sleep(250);
+      await sleep(pace.peel);
       c.classList.remove('peel-pl', 'peel-ba');
       c.classList.add('flipped');
       sfx('flip');
-      if (pList.length >= 2) { el.pScore.textContent = String(handTotal(pList)); el.scPl.textContent = String(handTotal(pList)); el.scPl.classList.add('on'); el.zones.player.classList.add('show-score'); }
-      if (bList.length >= 2) { el.bScore.textContent = String(handTotal(bList)); el.scBa.textContent = String(handTotal(bList)); el.scBa.classList.add('on'); el.zones.banker.classList.add('show-score'); }
-      await sleep(pace.step);
+      await sleep(pace.flip);       // 모든 카드가 완전히 뒤집힐 때까지 기다린다
+      renderLiveScores(pList, bList);
+      if (i < lastStep) await sleep(pace.gap);
     }
-    await sleep(320);
+    await sleep(pace.settle);       // 마지막 카드가 다 열린 뒤에 결과 밴드
 
     const payout = settle(round);
     const net = payout - sum;
