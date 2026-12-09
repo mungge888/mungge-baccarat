@@ -986,13 +986,21 @@ h1{
   const BEAD_COLS = 4, BEAD_ROWS = 4, BEAD_CELLS = BEAD_COLS * BEAD_ROWS;
 
   /* 서버가 준 지난 회차 + (오픈 중이면) 방금 연 회차를 합친 승부 순서 */
+  /* 내가 연 회차의 결과가 아직 서버 이력에 안 들어왔는지 */
+  function localPending() {
+    const loc = state.local;
+    if (!loc) return null;
+    if (loc.roundId > state.round) return null;
+    const coveredFrom = state.historyFrom + state.history.length;   // 서버 이력이 덮는 마지막 회차 + 1
+    if (coveredFrom > loc.roundId) return null;                    // 이미 서버 이력에 포함
+    return loc;
+  }
+
   function winnersNow() {
     const list = Array.isArray(state.history) ? state.history.slice() : [];
-    const loc = state.local;
-    /* 서버 이력은 '직전까지'만 준다 → 방금 연 이번 회차는 화면에서 한 번만 덧붙인다 */
-    if (loc && loc.roundId === state.round && (state.phase === 'open' || state.phase === 'result')) {
-      list.push(loc.winner);
-    }
+    const loc = localPending();
+    /* 서버 이력은 '직전까지'만 준다 → 방금 연 회차는 서버가 따라올 때까지 화면에서 한 번만 덧붙인다 */
+    if (loc) list.push(loc.winner);
     return list;
   }
 
@@ -1055,8 +1063,8 @@ h1{
     /* 이번 슈 누적 P/B/T · 페어 (오픈 중이면 방금 결과까지) */
     const counts = { p: state.counts.p || 0, b: state.counts.b || 0, t: state.counts.t || 0 };
     const pairs = { p: state.pairCount.p || 0, b: state.pairCount.b || 0 };
-    const loc = state.local;
-    if (loc && loc.roundId === state.round && (state.phase === 'open' || state.phase === 'result')) {
+    const loc = localPending();
+    if (loc && (Math.floor((loc.roundId - 1) / SHOE_ROUNDS) + 1) === state.shoeId) {
       counts[loc.winner === 'P' ? 'p' : loc.winner === 'B' ? 'b' : 't'] += 1;
       if (loc.pairP) pairs.p += 1;
       if (loc.pairB) pairs.b += 1;
