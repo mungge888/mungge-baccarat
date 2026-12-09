@@ -1278,6 +1278,7 @@ h1{
     state.round = t.roundId;
     state.phase = t.betting ? 'betting' : 'open';
     if (state.local && state.local.roundId !== t.roundId) state.local = null;
+    if (state.shown && state.shown.roundId !== t.roundId) state.shown = null;
     hideBanner();
     clearTable();
     el.stage.classList.remove('zoom');
@@ -1370,6 +1371,7 @@ h1{
       const target = firstAt + i * stepMs;
       const wait = target - srvMs();
       if (wait > 0) await sleep(wait);
+      if (state.round !== r.roundId) break;  // 기다리는 사이 다음 회차가 시작됐으면 멈춘다
       const late = wait < -360;              // 이미 지나간 카드는 애니메이션 없이 바로
 
       const step = order[i];
@@ -1403,6 +1405,9 @@ h1{
       p: (r.pCards || []).map(c => ({ r: c.r, s: c.s })),
       b: (r.bCards || []).map(c => ({ r: c.r, s: c.s }))
     };
+
+    /* 연출 도중 다음 회차로 넘어갔으면 남은 카드·줌을 정리한다 */
+    if (state.round !== r.roundId) { clearTable(); el.stage.classList.remove('zoom'); }
 
     const result = { winner: r.winner, pScore: r.pScore, bScore: r.bScore, natural: !!r.natural, pPair: !!r.pPair, bPair: !!r.bPair };
     const payout = payoutFor(bets, result);
