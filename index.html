@@ -1262,7 +1262,7 @@ h1{
   }
 
   async function refreshTable() {
-    if (Date.now() - state.lastFetchAt < 900) return;
+    /* 회차가 바뀔 때마다 서버 이력(출목표)을 다시 받아 모든 기기를 같은 상태로 맞춘다 */
     try { applyTable(await fetchTable()); } catch (e) { /* 다음 tick 이 다시 시도 */ }
   }
 
